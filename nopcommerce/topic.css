@@ -421,25 +421,6 @@
   margin: 0 auto;
 }
 
-#kinu-topic .kn-hero__disc {
-  position: absolute;
-  inset: 4.5%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 38% 30%, #e6eadc 0%, #dbe2d0 43%, #ccd6c0 72%, #c2ceb5 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(24, 27, 23, 0.055),
-    0 32px 65px -38px rgba(24, 27, 23, 0.25);
-}
-
-#kinu-topic .kn-hero__disc::after {
-  content: "";
-  position: absolute;
-  inset: 7%;
-  border: 1px solid rgba(242, 238, 229, 0.3);
-  border-radius: 50%;
-}
-
 #kinu-topic .kn-hero__scoop {
   position: absolute;
   inset: 1.5% 1.5% 1.5% 1.5%;
@@ -448,7 +429,7 @@
   height: 97%;
   object-fit: contain;
   transform: rotate(-11deg);
-  filter: drop-shadow(0 34px 34px rgba(22, 28, 20, 0.18));
+  filter: drop-shadow(0 10px 22px rgba(22, 28, 20, 0.14));
   animation: kn-float 10s ease-in-out infinite;
   user-select: none;
   -webkit-user-drag: none;
@@ -766,25 +747,6 @@
   isolation: isolate;
 }
 
-#kinu-topic .kn-product__visual::before {
-  content: "";
-  position: absolute;
-  inset: 2.5%;
-  border-radius: 50%;
-  background: var(--kn-tint, #e5e1d7);
-  transform: scale(0.965);
-  transition: transform 0.8s var(--kn-ease-out), box-shadow 0.8s var(--kn-ease-out);
-}
-
-#kinu-topic .kn-product:nth-child(1) { --kn-tint: #dde4d5; }
-#kinu-topic .kn-product:nth-child(2) { --kn-tint: #e5d8c7; }
-#kinu-topic .kn-product:nth-child(3) { --kn-tint: #d5d3ce; }
-#kinu-topic .kn-product:nth-child(4) { --kn-tint: #eee7c7; }
-#kinu-topic .kn-product:nth-child(5) { --kn-tint: #eedad6; }
-#kinu-topic .kn-product:nth-child(6) { --kn-tint: #eae2d3; }
-#kinu-topic .kn-product:nth-child(7) { --kn-tint: #e2c8b7; }
-#kinu-topic .kn-product:nth-child(8) { --kn-tint: #d7c9be; }
-
 #kinu-topic .kn-product__no {
   position: absolute;
   top: 0.5%;
@@ -801,18 +763,14 @@
   position: relative;
   z-index: 1;
   width: 88%;
-  filter: drop-shadow(0 20px 24px rgba(24, 27, 23, 0.12));
-  transition: transform 0.8s var(--kn-ease-out);
+  filter: drop-shadow(0 8px 16px rgba(24, 27, 23, 0.1));
+  transition: transform 0.8s var(--kn-ease-out), filter 0.8s var(--kn-ease-out);
   user-select: none;
   -webkit-user-drag: none;
 }
 
-#kinu-topic .kn-product:hover .kn-product__visual::before {
-  transform: scale(1.005);
-  box-shadow: inset 0 0 0 1px rgba(24, 27, 23, 0.04);
-}
-
 #kinu-topic .kn-product:hover .kn-product__visual img {
+  filter: drop-shadow(0 11px 22px rgba(24, 27, 23, 0.13));
   transform: scale(1.04) rotate(2.5deg);
 }
 
