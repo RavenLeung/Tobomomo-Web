@@ -1,0 +1,1700 @@
+/* =========================================================
+   KINU / 絹 — nopCommerce topic embed
+   Single-file, scoped, no JavaScript.
+   All selectors are namespaced under #kinu-topic.
+   ========================================================= */
+
+@font-face {
+  font-family: "KINU Cormorant";
+  src: url("__FONT_CORMORANT__") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KINU Cormorant";
+  src: url("__FONT_CORMORANT_ITALIC__") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KINU Noto Serif SC";
+  src: url("__FONT_NOTO__") format("woff2");
+  font-weight: 200 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* nopCommerce topic page: let the brand page use the full viewport width.
+   These two selectors only apply on the topic page where this style is printed. */
+.page.topic-page > .page-title {
+  display: none;
+}
+
+.page.topic-page > .page-body {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+#kinu-topic {
+  --kn-paper: #f2eee5;
+  --kn-paper-warm: #eee8dd;
+  --kn-ink: #181b17;
+  --kn-soft: #4d5048;
+  --kn-muted: #65675e;
+  --kn-green: #1a241b;
+  --kn-matcha: #d9dfcf;
+  --kn-copper: #855c44;
+  --kn-copper-light: #c69473;
+  --kn-line: rgba(24, 27, 23, 0.17);
+  --kn-line-light: rgba(242, 238, 229, 0.2);
+  --kn-pad: clamp(18px, 4.2vw, 58px);
+  --kn-max: 1320px;
+  --kn-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --kn-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--kn-paper);
+  color: var(--kn-ink);
+  font-family: "KINU Noto Serif SC", "Songti SC", "STSong", serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#kinu-topic,
+#kinu-topic *,
+#kinu-topic *::before,
+#kinu-topic *::after {
+  box-sizing: border-box;
+}
+
+#kinu-topic h2,
+#kinu-topic h3,
+#kinu-topic h4,
+#kinu-topic p,
+#kinu-topic dl,
+#kinu-topic dd,
+#kinu-topic dt,
+#kinu-topic figure {
+  margin: 0;
+  padding: 0;
+}
+
+#kinu-topic h2,
+#kinu-topic h3,
+#kinu-topic h4 {
+  color: inherit;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 300;
+  text-transform: none;
+}
+
+#kinu-topic a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#kinu-topic img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+#kinu-topic nav {
+  margin: 0;
+  padding: 0;
+}
+
+#kinu-topic ::selection {
+  background: var(--kn-ink);
+  color: var(--kn-paper);
+}
+
+#kinu-topic a:focus-visible {
+  outline: 1px solid var(--kn-copper);
+  outline-offset: 4px;
+}
+
+#kinu-topic .kn-tea a:focus-visible,
+#kinu-topic .kn-closing a:focus-visible {
+  outline-color: var(--kn-copper-light);
+}
+
+#kinu-topic #kinu-name,
+#kinu-topic #kinu-gelato,
+#kinu-topic #kinu-matcha,
+#kinu-topic #kinu-next {
+  scroll-margin-top: 96px;
+}
+
+#kinu-topic .kn-inner {
+  width: 100%;
+  max-width: var(--kn-max);
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--kn-pad);
+  padding-left: var(--kn-pad);
+}
+
+/* Small shared type ----------------------------------------- */
+#kinu-topic .kn-eyebrow {
+  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+#kinu-topic .kn-eyebrow--muted {
+  color: var(--kn-muted);
+}
+
+#kinu-topic .kn-title {
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: clamp(38px, 5.1vw, 74px);
+  font-size: clamp(38px, 5.1cqw, 74px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+}
+
+#kinu-topic .kn-title em {
+  color: var(--kn-copper);
+  font-style: italic;
+  font-weight: 400;
+}
+
+#kinu-topic .kn-title--light {
+  color: var(--kn-paper);
+}
+
+#kinu-topic .kn-title--light em {
+  color: var(--kn-copper-light);
+}
+
+#kinu-topic .kn-latin {
+  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-size: clamp(25px, 2.3vw, 34px);
+  font-size: clamp(25px, 2.3cqw, 34px);
+  font-weight: 400;
+  line-height: 1.16;
+}
+
+#kinu-topic .kn-latin em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+#kinu-topic .kn-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--kn-copper);
+  vertical-align: 0.15em;
+}
+
+/* Top bar --------------------------------------------------- */
+#kinu-topic .kn-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-top: 21px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--kn-line);
+}
+
+#kinu-topic .kn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+}
+
+#kinu-topic .kn-brand__seal {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+#kinu-topic .kn-brand__name {
+  padding-left: 0.08em;
+  font-family: "KINU Cormorant", serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.24em;
+}
+
+#kinu-topic .kn-nav {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: clamp(17px, 2.7vw, 38px);
+}
+
+#kinu-topic .kn-nav a {
+  position: relative;
+  font-size: 10.5px;
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+#kinu-topic .kn-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: var(--kn-copper);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--kn-ease);
+}
+
+#kinu-topic .kn-nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+#kinu-topic .kn-bar__meta {
+  justify-self: end;
+  color: var(--kn-muted);
+  font-family: "KINU Cormorant", serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+/* Hero ------------------------------------------------------ */
+#kinu-topic .kn-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: 1.5cqw;
+  padding-top: clamp(36px, 5.5cqw, 74px);
+  padding-bottom: clamp(40px, 5cqw, 64px);
+}
+
+#kinu-topic .kn-hero__copy {
+  position: relative;
+  z-index: 2;
+}
+
+#kinu-topic .kn-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--kn-muted);
+}
+
+#kinu-topic .kn-hero__eyebrow span:first-child {
+  color: var(--kn-ink);
+}
+
+#kinu-topic .kn-hero__rule {
+  display: block;
+  width: clamp(26px, 3.4vw, 50px);
+  height: 1px;
+  background: var(--kn-line);
+}
+
+#kinu-topic .kn-hero__title {
+  margin-top: clamp(25px, 4cqw, 42px);
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: clamp(58px, 7.5vw, 108px);
+  font-size: clamp(58px, 7.5cqw, 108px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+}
+
+#kinu-topic .kn-hero__line {
+  display: block;
+}
+
+#kinu-topic .kn-hero__line--indent {
+  padding-left: 0.32em;
+}
+
+#kinu-topic .kn-hero__latin {
+  margin-top: clamp(17px, 2.6cqw, 27px);
+  color: var(--kn-soft);
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: clamp(21px, 2.1vw, 30px);
+  font-size: clamp(21px, 2.1cqw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+#kinu-topic .kn-hero__latin em {
+  font-style: italic;
+}
+
+#kinu-topic .kn-hero__lead {
+  max-width: 32em;
+  margin-top: clamp(20px, 3cqw, 32px);
+  color: var(--kn-soft);
+  font-size: 14.5px;
+  line-height: 1.95;
+  letter-spacing: 0.005em;
+}
+
+#kinu-topic .kn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: clamp(23px, 3.3cqw, 36px);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+}
+
+#kinu-topic .kn-link__label {
+  position: relative;
+}
+
+#kinu-topic .kn-link__label::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 0.4s var(--kn-ease);
+}
+
+#kinu-topic .kn-link:hover .kn-link__label::after {
+  transform: scaleX(0);
+}
+
+#kinu-topic .kn-link__circle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--kn-line);
+  border-radius: 50%;
+  font-family: "KINU Cormorant", serif;
+  font-size: 16px;
+  transition:
+    color 0.4s var(--kn-ease),
+    background 0.4s var(--kn-ease),
+    border-color 0.4s var(--kn-ease),
+    transform 0.4s var(--kn-ease);
+}
+
+#kinu-topic .kn-link:hover .kn-link__circle {
+  border-color: var(--kn-ink);
+  background: var(--kn-ink);
+  color: var(--kn-paper);
+  transform: translateY(3px);
+}
+
+#kinu-topic .kn-hero__visual {
+  position: relative;
+  width: 100%;
+  max-width: 590px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+#kinu-topic .kn-hero__disc {
+  position: absolute;
+  inset: 4.5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 30%, #e6eadc 0%, #dbe2d0 43%, #ccd6c0 72%, #c2ceb5 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(24, 27, 23, 0.055),
+    0 32px 65px -38px rgba(24, 27, 23, 0.25);
+}
+
+#kinu-topic .kn-hero__disc::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px solid rgba(242, 238, 229, 0.3);
+  border-radius: 50%;
+}
+
+#kinu-topic .kn-hero__scoop {
+  position: absolute;
+  inset: 1.5% 1.5% 1.5% 1.5%;
+  z-index: 1;
+  width: 97%;
+  height: 97%;
+  object-fit: contain;
+  transform: rotate(-11deg);
+  filter: drop-shadow(0 34px 34px rgba(22, 28, 20, 0.18));
+  animation: kn-float 10s ease-in-out infinite;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#kinu-topic .kn-hero__vertical {
+  position: absolute;
+  top: 50%;
+  right: -2.4%;
+  z-index: 2;
+  color: var(--kn-muted);
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+
+#kinu-topic .kn-hero__badge {
+  position: absolute;
+  top: 9%;
+  left: 1%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--kn-soft);
+  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-size: 8.5px;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0.11em;
+}
+
+#kinu-topic .kn-hero__badge i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--kn-copper);
+}
+
+#kinu-topic .kn-hero-meta {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: end;
+  gap: clamp(22px, 4vw, 60px);
+  padding-top: 18px;
+  padding-bottom: 22px;
+  border-top: 1px solid var(--kn-line);
+}
+
+#kinu-topic .kn-hero-meta__line {
+  color: var(--kn-muted);
+  font-family: "KINU Cormorant", serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+#kinu-topic .kn-hero-meta__line .kn-slash {
+  padding: 0 8px;
+  color: var(--kn-copper);
+}
+
+#kinu-topic .kn-stats {
+  display: flex;
+  gap: clamp(23px, 3.2vw, 48px);
+}
+
+#kinu-topic .kn-stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+#kinu-topic .kn-stats dt {
+  font-family: "KINU Cormorant", serif;
+  font-size: clamp(24px, 2.2vw, 31px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+#kinu-topic .kn-stats sup {
+  font-size: 0.45em;
+  vertical-align: 0.65em;
+}
+
+#kinu-topic .kn-stats dd {
+  color: var(--kn-muted);
+  font-size: 8.5px;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
+}
+
+#kinu-topic .kn-hero-meta__scroll {
+  color: var(--kn-muted);
+  font-family: "KINU Cormorant", serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+/* Ticker ---------------------------------------------------- */
+#kinu-topic .kn-ticker {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 45px;
+  background: var(--kn-ink);
+  color: var(--kn-paper);
+}
+
+#kinu-topic .kn-ticker__track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  height: 100%;
+  animation: kn-marquee 44s linear infinite;
+}
+
+#kinu-topic .kn-ticker__track span {
+  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  white-space: nowrap;
+}
+
+#kinu-topic .kn-ticker__track i {
+  color: var(--kn-copper-light);
+  font-size: 6px;
+  font-style: normal;
+}
+
+/* Section chrome -------------------------------------------- */
+#kinu-topic .kn-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--kn-line);
+}
+
+#kinu-topic .kn-topline--light {
+  border-color: var(--kn-line-light);
+}
+
+#kinu-topic .kn-topline--light .kn-eyebrow--muted {
+  color: rgba(242, 238, 229, 0.56);
+}
+
+/* Manifesto ------------------------------------------------- */
+#kinu-topic .kn-manifesto {
+  padding-top: clamp(60px, 8.5vw, 112px);
+  padding-bottom: clamp(75px, 10vw, 132px);
+}
+
+#kinu-topic .kn-name-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(40px, 6.5vw, 100px);
+  margin-top: clamp(42px, 5.5vw, 76px);
+}
+
+#kinu-topic .kn-name-mark {
+  position: relative;
+  min-height: 260px;
+}
+
+#kinu-topic .kn-kanji {
+  display: block;
+  color: transparent;
+  font-size: clamp(160px, 21vw, 300px);
+  font-size: clamp(160px, 21cqw, 300px);
+  font-weight: 200;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 1px rgba(24, 27, 23, 0.31);
+  user-select: none;
+}
+
+#kinu-topic .kn-vertical-note {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  color: var(--kn-muted);
+  font-family: "KINU Cormorant", serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+}
+
+#kinu-topic .kn-name-copy {
+  max-width: 730px;
+}
+
+#kinu-topic .kn-name-body {
+  max-width: 610px;
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+
+#kinu-topic .kn-name-body .kn-lede {
+  color: var(--kn-ink);
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-size: clamp(22px, 2.1cqw, 28px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+}
+
+#kinu-topic .kn-name-body p + p {
+  margin-top: 20px;
+  color: var(--kn-soft);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+#kinu-topic .kn-name-aside {
+  margin-top: 28px !important;
+  padding-left: 18px;
+  border-left: 1px solid var(--kn-copper);
+  color: var(--kn-ink) !important;
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: 22px !important;
+  font-style: italic;
+  line-height: 1.45 !important;
+}
+
+#kinu-topic .kn-principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 2.4vw, 34px);
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 21px;
+  border-top: 1px solid var(--kn-line);
+}
+
+#kinu-topic .kn-principle__no {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--kn-copper);
+  font-family: "KINU Cormorant", serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+#kinu-topic .kn-principle h3 {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+#kinu-topic .kn-principle p {
+  margin-top: 6px;
+  color: var(--kn-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Gelato ---------------------------------------------------- */
+#kinu-topic .kn-gelato {
+  padding-top: clamp(58px, 7vw, 92px);
+  padding-bottom: clamp(82px, 9vw, 125px);
+  background: var(--kn-paper-warm);
+  border-top: 1px solid var(--kn-line);
+}
+
+#kinu-topic .kn-gelato__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(230px, 0.72fr);
+  gap: clamp(34px, 6vw, 95px);
+  align-items: end;
+  margin-top: clamp(42px, 6vw, 78px);
+  margin-bottom: clamp(48px, 6.5vw, 86px);
+}
+
+#kinu-topic .kn-gelato__aside {
+  max-width: 350px;
+  padding-bottom: 6px;
+}
+
+#kinu-topic .kn-gelato__aside .kn-latin {
+  margin-bottom: 18px;
+}
+
+#kinu-topic .kn-gelato__aside p:last-child {
+  color: var(--kn-soft);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+#kinu-topic .kn-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(14px, 2.2vw, 30px);
+  row-gap: 0;
+}
+
+#kinu-topic .kn-product:nth-child(even) {
+  margin-top: clamp(20px, 3.2vw, 44px);
+}
+
+#kinu-topic .kn-product__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+#kinu-topic .kn-product__visual::before {
+  content: "";
+  position: absolute;
+  inset: 2.5%;
+  border-radius: 50%;
+  background: var(--kn-tint, #e5e1d7);
+  transform: scale(0.965);
+  transition: transform 0.8s var(--kn-ease-out), box-shadow 0.8s var(--kn-ease-out);
+}
+
+#kinu-topic .kn-product:nth-child(1) { --kn-tint: #dde4d5; }
+#kinu-topic .kn-product:nth-child(2) { --kn-tint: #e5d8c7; }
+#kinu-topic .kn-product:nth-child(3) { --kn-tint: #d5d3ce; }
+#kinu-topic .kn-product:nth-child(4) { --kn-tint: #eee7c7; }
+#kinu-topic .kn-product:nth-child(5) { --kn-tint: #eedad6; }
+#kinu-topic .kn-product:nth-child(6) { --kn-tint: #eae2d3; }
+#kinu-topic .kn-product:nth-child(7) { --kn-tint: #e2c8b7; }
+#kinu-topic .kn-product:nth-child(8) { --kn-tint: #d7c9be; }
+
+#kinu-topic .kn-product__no {
+  position: absolute;
+  top: 0.5%;
+  left: 3%;
+  z-index: 2;
+  color: rgba(24, 27, 23, 0.5);
+  font-family: "KINU Cormorant", serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+#kinu-topic .kn-product__visual img {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  filter: drop-shadow(0 20px 24px rgba(24, 27, 23, 0.12));
+  transition: transform 0.8s var(--kn-ease-out);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#kinu-topic .kn-product:hover .kn-product__visual::before {
+  transform: scale(1.005);
+  box-shadow: inset 0 0 0 1px rgba(24, 27, 23, 0.04);
+}
+
+#kinu-topic .kn-product:hover .kn-product__visual img {
+  transform: scale(1.04) rotate(2.5deg);
+}
+
+#kinu-topic .kn-product__info {
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(24, 27, 23, 0.16);
+}
+
+#kinu-topic .kn-product__info h3 {
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+}
+
+#kinu-topic .kn-product__info h3 span {
+  display: block;
+  margin-top: 2px;
+  color: var(--kn-muted);
+  font-family: "KINU Cormorant", serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+#kinu-topic .kn-product__info p {
+  margin-top: 5px;
+  color: var(--kn-muted);
+  font-size: 10.5px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+#kinu-topic .kn-gelato__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(48px, 6.5vw, 82px);
+  padding-top: 15px;
+  border-top: 1px solid var(--kn-line);
+  color: var(--kn-muted);
+  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+/* Matcha ---------------------------------------------------- */
+#kinu-topic .kn-tea {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(58px, 7vw, 92px);
+  padding-bottom: clamp(78px, 9vw, 118px);
+  background: var(--kn-green);
+  color: var(--kn-paper);
+}
+
+#kinu-topic .kn-tea .kn-inner {
+  position: relative;
+  z-index: 1;
+}
+
+#kinu-topic .kn-tea__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+  margin-top: clamp(42px, 6vw, 78px);
+}
+
+#kinu-topic .kn-tea__frame {
+  position: relative;
+  padding: clamp(9px, 1.4vw, 17px);
+  background: var(--kn-matcha);
+  box-shadow: 0 36px 70px rgba(0, 0, 0, 0.3);
+}
+
+#kinu-topic .kn-tea__frame::after {
+  content: "";
+  position: absolute;
+  top: 22%;
+  right: -13px;
+  bottom: 17%;
+  width: 1px;
+  background: var(--kn-copper-light);
+  opacity: 0.55;
+}
+
+#kinu-topic .kn-tea__frame img {
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+  filter: saturate(0.9) contrast(1.03);
+}
+
+#kinu-topic .kn-tea__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 3px 0;
+  color: rgba(24, 27, 23, 0.69);
+  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+#kinu-topic .kn-tea__copy {
+  max-width: 520px;
+}
+
+#kinu-topic .kn-tea__copy > .kn-eyebrow {
+  color: var(--kn-copper-light);
+}
+
+#kinu-topic .kn-tea__copy .kn-title {
+  margin-top: 20px;
+}
+
+#kinu-topic .kn-tea__latin {
+  margin-top: 20px;
+  color: rgba(242, 238, 229, 0.68);
+}
+
+#kinu-topic .kn-tea__text {
+  max-width: 460px;
+  margin-top: 26px;
+}
+
+#kinu-topic .kn-tea__text p {
+  color: rgba(242, 238, 229, 0.72);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+#kinu-topic .kn-tea__text p + p {
+  margin-top: 15px;
+}
+
+#kinu-topic .kn-tea__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--kn-line-light);
+}
+
+#kinu-topic .kn-tea__facts dt {
+  margin-bottom: 4px;
+  color: rgba(242, 238, 229, 0.56);
+  font-size: 8.5px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+#kinu-topic .kn-tea__facts dd {
+  color: var(--kn-paper);
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+#kinu-topic .kn-tea__serving {
+  display: grid;
+  grid-template-columns: 0.7fr 1.1fr auto;
+  gap: 35px;
+  align-items: start;
+  margin-top: clamp(52px, 7vw, 90px);
+  padding-top: 24px;
+  border-top: 1px solid var(--kn-line-light);
+}
+
+#kinu-topic .kn-tea__serving .kn-eyebrow {
+  color: var(--kn-copper-light);
+}
+
+#kinu-topic .kn-tea__serving p {
+  max-width: 390px;
+  color: rgba(242, 238, 229, 0.85);
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: clamp(19px, 1.9vw, 25px);
+  font-size: clamp(19px, 1.9cqw, 25px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+}
+
+#kinu-topic .kn-tea__serving-jp {
+  color: rgba(242, 238, 229, 0.58);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  writing-mode: vertical-rl;
+}
+
+/* Next chapter ---------------------------------------------- */
+#kinu-topic .kn-next {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(68px, 8vw, 108px);
+  padding-bottom: clamp(90px, 10vw, 138px);
+}
+
+#kinu-topic .kn-next__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(210px, 0.6fr);
+  gap: clamp(35px, 8vw, 130px);
+  align-items: end;
+  margin-top: clamp(42px, 6vw, 80px);
+  padding-right: clamp(0px, 16vw, 240px);
+}
+
+#kinu-topic .kn-next__copy {
+  padding-bottom: 5px;
+}
+
+#kinu-topic .kn-next__copy p:first-child {
+  max-width: 280px;
+  color: var(--kn-soft);
+  font-size: 12px;
+  line-height: 2;
+}
+
+#kinu-topic .kn-next__copy .kn-latin {
+  margin-top: 24px;
+  color: var(--kn-muted);
+}
+
+#kinu-topic .kn-next__orb {
+  position: absolute;
+  right: var(--kn-pad);
+  bottom: clamp(55px, 7vw, 95px);
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(155px, 21vw, 270px);
+  width: clamp(155px, 21cqw, 270px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(24, 27, 23, 0.17);
+  border-radius: 50%;
+}
+
+#kinu-topic .kn-next__orb::before {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border: 1px solid rgba(24, 27, 23, 0.11);
+  border-radius: 50%;
+}
+
+#kinu-topic .kn-next__orb::after {
+  content: "";
+  position: absolute;
+  inset: 29%;
+  border: 1px solid rgba(133, 92, 68, 0.32);
+  border-radius: 50%;
+}
+
+#kinu-topic .kn-next__orb span {
+  position: relative;
+  z-index: 1;
+  color: var(--kn-muted);
+  font-family: "KINU Cormorant", serif;
+  font-size: 7.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+/* Closing --------------------------------------------------- */
+#kinu-topic .kn-closing {
+  padding-top: clamp(48px, 5.5vw, 72px);
+  padding-bottom: 23px;
+  background: #141914;
+  color: var(--kn-paper);
+}
+
+#kinu-topic .kn-closing__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+#kinu-topic .kn-brand--light .kn-brand__name {
+  color: var(--kn-paper);
+}
+
+#kinu-topic .kn-closing__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(17px, 2.5vw, 34px);
+  color: rgba(242, 238, 229, 0.6);
+}
+
+#kinu-topic .kn-closing__nav a {
+  font-size: 9.5px;
+  line-height: 1.5;
+  transition: color 0.3s;
+}
+
+#kinu-topic .kn-closing__nav a:hover {
+  color: var(--kn-paper);
+}
+
+#kinu-topic .kn-closing__title {
+  max-width: 960px;
+  padding-top: clamp(55px, 9vw, 105px);
+  padding-bottom: clamp(60px, 9vw, 110px);
+  color: var(--kn-paper);
+  font-family: "KINU Cormorant", Georgia, serif;
+  font-size: clamp(48px, 7.4vw, 112px);
+  font-size: clamp(48px, 7.4cqw, 112px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+}
+
+#kinu-topic .kn-closing__title em {
+  color: var(--kn-copper-light);
+  font-style: italic;
+  font-weight: 400;
+}
+
+#kinu-topic .kn-closing__meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--kn-line-light);
+}
+
+#kinu-topic .kn-closing__meta .kn-eyebrow {
+  color: var(--kn-copper-light);
+}
+
+#kinu-topic .kn-closing__meta p {
+  margin-top: 6px;
+  color: rgba(242, 238, 229, 0.52);
+  font-family: "KINU Cormorant", serif;
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+}
+
+#kinu-topic .kn-closing__copy {
+  margin: 0 !important;
+  font-size: 8px !important;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+#kinu-topic .kn-closing__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 34px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(242, 238, 229, 0.08);
+  color: rgba(242, 238, 229, 0.54);
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+}
+
+/* Motion ---------------------------------------------------- */
+@keyframes kn-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-11deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-11deg);
+  }
+}
+
+@keyframes kn-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Tablet ---------------------------------------------------- */
+@media (max-width: 980px) {
+  #kinu-topic .kn-bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  #kinu-topic .kn-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--kn-line);
+  }
+
+  #kinu-topic .kn-bar__meta {
+    display: none;
+  }
+
+  #kinu-topic .kn-hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  #kinu-topic .kn-hero__visual {
+    width: min(78vw, 500px);
+    max-width: none;
+  }
+
+  #kinu-topic .kn-hero__vertical {
+    display: none;
+  }
+
+  #kinu-topic .kn-hero-meta {
+    grid-template-columns: 1fr auto;
+  }
+
+  #kinu-topic .kn-stats {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--kn-line);
+  }
+
+  #kinu-topic .kn-name-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #kinu-topic .kn-name-mark {
+    min-height: 0;
+    padding-bottom: 18px;
+  }
+
+  #kinu-topic .kn-vertical-note {
+    display: none;
+  }
+
+  #kinu-topic .kn-gelato__head {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #kinu-topic .kn-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: clamp(32px, 5vw, 50px);
+  }
+
+  #kinu-topic .kn-tea__grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  #kinu-topic .kn-tea__visual {
+    max-width: 520px;
+  }
+
+  #kinu-topic .kn-tea__copy {
+    max-width: 600px;
+  }
+
+  #kinu-topic .kn-tea__serving {
+    grid-template-columns: 1fr auto;
+    gap: 26px;
+  }
+
+  #kinu-topic .kn-next__body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-right: 0;
+  }
+
+  #kinu-topic .kn-next__orb {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 165px;
+    margin-top: 30px;
+    margin-left: auto;
+  }
+}
+
+/* Phone ----------------------------------------------------- */
+@media (max-width: 600px) {
+  #kinu-topic {
+    --kn-pad: 20px;
+    font-size: 14px;
+  }
+
+  #kinu-topic .kn-bar {
+    padding-top: 16px;
+    padding-bottom: 14px;
+    gap: 14px;
+  }
+
+  #kinu-topic .kn-brand__seal {
+    width: 26px;
+    height: 26px;
+  }
+
+  #kinu-topic .kn-brand__name {
+    font-size: 18px;
+  }
+
+  #kinu-topic .kn-nav {
+    gap: 8px;
+    padding-top: 9px;
+  }
+
+  #kinu-topic .kn-nav a {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+
+  #kinu-topic .kn-hero {
+    padding-top: 31px;
+    padding-bottom: 35px;
+  }
+
+  #kinu-topic .kn-hero__eyebrow {
+    gap: 9px;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  #kinu-topic .kn-hero__rule {
+    width: 20px;
+  }
+
+  #kinu-topic .kn-hero__title {
+    margin-top: 23px;
+    font-size: clamp(46px, 14.5vw, 66px);
+    font-size: clamp(46px, 14.5cqw, 66px);
+    line-height: 1.04;
+  }
+
+  #kinu-topic .kn-hero__line--indent {
+    padding-left: 0.22em;
+  }
+
+  #kinu-topic .kn-hero__latin {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+
+  #kinu-topic .kn-hero__lead {
+    margin-top: 19px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  #kinu-topic .kn-hero__lead br {
+    display: none;
+  }
+
+  #kinu-topic .kn-link {
+    margin-top: 22px;
+    font-size: 11px;
+  }
+
+  #kinu-topic .kn-link__circle {
+    width: 40px;
+    height: 40px;
+  }
+
+  #kinu-topic .kn-hero__visual {
+    width: 86%;
+  }
+
+  #kinu-topic .kn-hero__badge {
+    top: 7%;
+    font-size: 8px;
+  }
+
+  #kinu-topic .kn-hero-meta {
+    gap: 13px;
+    padding-top: 14px;
+    padding-bottom: 17px;
+  }
+
+  #kinu-topic .kn-hero-meta__line {
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+  }
+
+  #kinu-topic .kn-hero-meta__scroll {
+    font-size: 7.5px;
+  }
+
+  #kinu-topic .kn-stats {
+    gap: 10px;
+  }
+
+  #kinu-topic .kn-stats div {
+    display: block;
+  }
+
+  #kinu-topic .kn-stats dt {
+    font-size: 23px;
+  }
+
+  #kinu-topic .kn-stats dd {
+    margin-top: 4px;
+    font-size: 8.5px;
+    line-height: 1.5;
+  }
+
+  #kinu-topic .kn-ticker {
+    height: 41px;
+  }
+
+  #kinu-topic .kn-ticker__track {
+    gap: 20px;
+  }
+
+  #kinu-topic .kn-manifesto {
+    padding-top: 54px;
+    padding-bottom: 74px;
+  }
+
+  #kinu-topic .kn-topline {
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+
+  #kinu-topic .kn-topline .kn-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  #kinu-topic .kn-topline .kn-eyebrow--muted {
+    display: none;
+  }
+
+  #kinu-topic .kn-name-grid {
+    margin-top: 32px;
+  }
+
+  #kinu-topic .kn-kanji {
+    font-size: clamp(170px, 54vw, 250px);
+    font-size: clamp(170px, 54cqw, 250px);
+  }
+
+  #kinu-topic .kn-title {
+    font-size: clamp(35px, 9.8vw, 50px);
+    font-size: clamp(35px, 9.8cqw, 50px);
+    line-height: 1.1;
+  }
+
+  #kinu-topic .kn-name-body {
+    margin-top: 24px;
+  }
+
+  #kinu-topic .kn-name-body .kn-lede {
+    font-size: 21px;
+  }
+
+  #kinu-topic .kn-name-body p + p {
+    font-size: 13px;
+  }
+
+  #kinu-topic .kn-name-aside {
+    font-size: 20px !important;
+  }
+
+  #kinu-topic .kn-principles {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 34px;
+  }
+
+  #kinu-topic .kn-principle {
+    display: grid;
+    grid-template-columns: 27px 1fr;
+    gap: 0 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--kn-line);
+  }
+
+  #kinu-topic .kn-principle__no {
+    grid-row: 1 / span 2;
+    margin: 1px 0 0;
+  }
+
+  #kinu-topic .kn-principle p {
+    grid-column: 2;
+    margin-top: 3px;
+  }
+
+  #kinu-topic .kn-gelato {
+    padding-top: 50px;
+    padding-bottom: 75px;
+  }
+
+  #kinu-topic .kn-gelato__head {
+    margin-top: 34px;
+    margin-bottom: 42px;
+  }
+
+  #kinu-topic .kn-gelato__aside .kn-latin {
+    margin-bottom: 13px;
+    font-size: 22px;
+  }
+
+  #kinu-topic .kn-products {
+    column-gap: 14px;
+    row-gap: 28px;
+  }
+
+  #kinu-topic .kn-product:nth-child(even) {
+    margin-top: 20px;
+  }
+
+  #kinu-topic .kn-product__visual img {
+    width: 91%;
+  }
+
+  #kinu-topic .kn-product__no {
+    font-size: 8px;
+  }
+
+  #kinu-topic .kn-product__info {
+    display: block;
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+
+  #kinu-topic .kn-product__info h3 {
+    font-size: 17px;
+  }
+
+  #kinu-topic .kn-product__info h3 span {
+    font-size: 7.5px;
+  }
+
+  #kinu-topic .kn-product__info p {
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  #kinu-topic .kn-gelato__foot {
+    display: block;
+    margin-top: 45px;
+    font-size: 7.5px;
+  }
+
+  #kinu-topic .kn-gelato__foot p + p {
+    margin-top: 5px;
+  }
+
+  #kinu-topic .kn-tea {
+    padding-top: 49px;
+    padding-bottom: 71px;
+  }
+
+  #kinu-topic .kn-tea__grid {
+    gap: 35px;
+    margin-top: 33px;
+  }
+
+  #kinu-topic .kn-tea__caption {
+    font-size: 7px;
+    letter-spacing: 0.13em;
+  }
+
+  #kinu-topic .kn-tea__copy .kn-title {
+    margin-top: 15px;
+  }
+
+  #kinu-topic .kn-tea__latin {
+    margin-top: 14px;
+    font-size: 22px;
+  }
+
+  #kinu-topic .kn-tea__text {
+    margin-top: 20px;
+  }
+
+  #kinu-topic .kn-tea__text p {
+    font-size: 13px;
+  }
+
+  #kinu-topic .kn-tea__facts {
+    gap: 10px;
+    margin-top: 26px;
+    padding-top: 15px;
+  }
+
+  #kinu-topic .kn-tea__facts dd {
+    font-size: 14px;
+  }
+
+  #kinu-topic .kn-tea__serving {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 42px;
+    padding-top: 19px;
+  }
+
+  #kinu-topic .kn-tea__serving p {
+    font-size: 21px;
+  }
+
+  #kinu-topic .kn-tea__serving-jp {
+    display: none;
+  }
+
+  #kinu-topic .kn-next {
+    padding-top: 55px;
+    padding-bottom: 80px;
+  }
+
+  #kinu-topic .kn-next__body {
+    margin-top: 36px;
+  }
+
+  #kinu-topic .kn-next__orb {
+    width: 145px;
+    margin-top: 31px;
+    margin-left: 0;
+  }
+
+  #kinu-topic .kn-closing {
+    padding-top: 43px;
+  }
+
+  #kinu-topic .kn-closing__nav {
+    display: none;
+  }
+
+  #kinu-topic .kn-closing__title {
+    padding-top: 72px;
+    padding-bottom: 85px;
+    font-size: clamp(42px, 12vw, 62px);
+    font-size: clamp(42px, 12cqw, 62px);
+    line-height: 1.1;
+  }
+
+  #kinu-topic .kn-closing__meta {
+    display: block;
+  }
+
+  #kinu-topic .kn-closing__copy {
+    margin-top: 16px !important;
+    font-size: 7.5px !important;
+  }
+
+  #kinu-topic .kn-closing__bottom {
+    display: block;
+    margin-top: 24px;
+    font-size: 7.5px;
+  }
+
+  #kinu-topic .kn-closing__bottom p + p {
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kinu-topic .kn-hero__scoop,
+  #kinu-topic .kn-ticker__track {
+    animation: none;
+  }
+
+  #kinu-topic *,
+  #kinu-topic *::before,
+  #kinu-topic *::after {
+    transition-duration: 0.001ms !important;
+  }
+}

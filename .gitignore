@@ -1,0 +1,22 @@
+# Local tooling and downloaded runtimes
+.tools/
+.browsers/
+.libs/
+.npm-cache/
+.tmp-fonts/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# OS metadata
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+*.Zone.Identifier
+
+# Build archives (regenerate from source when needed)
+*.tar.gz
+*.zip
+
+# Logs
+*.log

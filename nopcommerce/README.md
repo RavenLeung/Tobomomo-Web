@@ -1,0 +1,135 @@
+# KINU 絹 — 英文单文件 / nopCommerce Topic 版
+
+这一版面向澳大利亚客户，页面正文使用 **Australian English (`en-AU`)**；除品牌印章与装饰性「絹」字外，不再保留中文或日文句子。
+
+为了适配 nopCommerce 的 topic 页面，这一版做了三件事：
+
+1. **所有资源内嵌**：图片、字体、CSS 全部以 base64 写进 HTML，不依赖任何外部文件。
+2. **没有 JavaScript**：不依赖滚动动画、菜单脚本或 jQuery；topic 编辑器即使过滤 `<script>` 也不影响页面内容。
+3. **CSS 全部收在 `#kinu-topic` 下**：不会污染 nopCommerce 主题的 header、footer、按钮或全局 `h2`、`img`、`a` 样式。
+
+## 文件说明
+
+| 文件 | 用途 |
+| --- | --- |
+| `dist/kinu-nopcommerce-topic.html` | **主文件**。直接粘贴到 topic 的 HTML/源码模式。从 `<style>` 到最后一个 `</div>` 全部复制。 |
+| `dist/kinu-standalone.html` | 完整 HTML 文档。用于本地预览、直接上传到 `wwwroot`、或 iframe 引用。 |
+| `preview-desktop.jpg` / `preview-mobile.jpg` | 页面预览 |
+| `topic.html` / `topic.css` / `build.py` | 可编辑源文件；修改后运行 `python3 build.py` 重新生成。 |
+| `assets/` | 单文件版使用的压缩图片和字体（构建时会被 base64 内嵌）；字体授权文本在 `assets/fonts/licenses/`。 |
+
+当前主文件大小约 **1.2 MB**。
+
+## 方式 A：直接粘贴进 Topic（推荐先试）
+
+1. 后台进入 **Content management → Topics**，编辑对应 topic。
+2. 把编辑器切到 **Source code / HTML 源码** 模式（`<>` 按钮）。
+3. 打开 `dist/kinu-nopcommerce-topic.html`，全选、复制、粘贴。
+4. 保存，前台刷新 topic 页面。
+5. 用手机宽度检查一次。
+
+页面没有 `<html>` / `<head>` / `<body>`，就是一个 `<style>` 加一个 `<div id="kinu-topic">`，适合作为 topic body 片段。
+
+### 为什么之前不是满屏
+
+JA2 的主题里有：
+
+```css
+.page-body { max-width: 1170px; width: 98%; margin: auto; }
+```
+
+`#kinu-topic` 的 `width: 100%` 只会填满这个 1170px 容器，因此看起来两侧留白。新版在页面上加了两条仅针对 topic 页的规则：
+
+```css
+.page.topic-page > .page-title { display: none; }
+.page.topic-page > .page-body { width: 100%; max-width: none; margin: 0; padding: 0; }
+```
+
+这样背景和 section 会铺满视口，内部 `.kn-inner` 仍限制在 1320px 左右，阅读宽度不会失控。页面顶部的重复 `kinu` 标题条也一起隐藏了；如果以后想保留它，删掉 `.page-title` 那条即可。
+
+### 注意：编辑器过滤
+
+nopCommerce 4.x 后台的富文本编辑器是 Summernote。它的 code view 默认会过滤 `<script>`，但同一段 HTML 里的 `<style>` 通常可以保留；本页没有任何 `<script>`，所以直接粘贴的兼容性相对好。不同版本、不同 `RichEditorAllowJavaScript` 配置下仍可能有差异，保存后请检查：
+
+- 完全没样式 → 编辑器把 `<style>` 过滤了
+- 样式在、图片空白 → 编辑器过滤了 base64 图片
+- 样式和图片都在，但个别字体不对 → 字体被过滤，页面会回退到系统衬线体，布局仍完整
+
+如果出现前两种情况，直接用方式 B，不要和编辑器硬碰。
+
+## 方式 B：上传完整文件（最稳）
+
+把 `dist/kinu-standalone.html` 上传到站点 `wwwroot` 下，例如：
+
+```text
+/kinu-brand.html
+```
+
+然后在 topic 里放一个链接：
+
+```html
+<p>
+  <a href="/kinu-brand.html" target="_blank" rel="noopener">
+    View the KINU brand and product story
+  </a>
+</p>
+```
+
+如果一定要嵌在 topic 里，可以用 iframe。由于 iframe 不会自动跟随内容高度，需要给一个固定高度：
+
+```html
+<iframe
+  src="/kinu-brand.html"
+  title="KINU — brand and product story"
+  loading="lazy"
+  style="display:block;width:100%;height:6500px;border:0;"
+></iframe>
+```
+
+桌面内容约 5900px，手机约 6200px；6500px 会留一点底部空白，但不会截断。更好的做法是让 topic 页面只放一个入口链接，避免 iframe 高度问题。
+
+## 文案语气 / Voice
+
+这一版刻意避开了一类很像 AI 的句式：
+
+- 不用 “not X, but Y” / “not X. Y.” / “rather than” 这类对照结构。
+- 不靠抽象金句撑气氛（例如 “a study in softness”、“explore the edges”），改用具体事实：丝绸的手感、绢豆腐在基底里的作用、风味范围、抹茶的实际味道。
+- 句子长短要有变化，允许一句朴素的事实句跟在较有气氛的句子后面。
+- 继续保持 Australian spelling：flavours / savoury / dairy-free。
+
+后续改文案时，建议先在页面里全文搜索 `not`、`rather`、`instead`，确认没有重新引入这种对照结构。
+
+## 修改文案
+
+短文案可以直接在生成后的 HTML 里搜索替换。若要改结构或样式，建议改源文件：
+
+- `topic.html` — 内容结构
+- `topic.css` — 视觉与响应式
+- `build.py` — 把图片和字体转成 base64 并生成 `dist/` 两个文件
+
+重新构建：
+
+```bash
+cd nopcommerce
+python3 build.py
+```
+
+## 内容说明
+
+- 八种风味：Matcha、Hojicha、Black Sesame、Yuzu、Strawberry、White Miso、Red Miso、Dark Chocolate。名称和风味描述是展示文案，请按正式配方校准。
+- 第三条产品线仍是“Next chapter”占位，确认后替换。
+- 抹茶只使用 “Japan / Premium / Fine” 等未过度具体的描述。
+- 产品图片为概念示意，页面底部已使用 “Product images are indicative only.”。
+- 页面保留了 “Contains: soy” 过敏原提示；如果正式配方或标签信息不同，请以最终标签为准。
+- 未放联系方式、购买按钮，因为没有提供；可以在 topic 底部或页脚补。
+- 英文使用 Australian spelling（flavours / savoury / dairy-free）。后续修改文案时请保持一致。
+
+## 兼容性
+
+- 无外部请求、无 JavaScript、无 jQuery。
+- CSS 全部限定在 `#kinu-topic` 内，已用一套模拟店铺主题（全局修改 `h2`、`p`、`a`、`img`）验证过隔离性。
+- 响应式：桌面 / 平板 / 手机。
+- 支持 `prefers-reduced-motion`。
+- 字体：Cormorant Garamond、Noto Serif SC，均为 SIL Open Font License；授权文本在 `assets/fonts/licenses/`。
+- 单文件约 1.2 MB，topic body 存在数据库里，通常没问题；如果后台保存失败或编辑器变卡，改用方式 B。
+- standalone 文档语言为 `en-AU`，标题、描述、alt text 和 aria label 均为英文。

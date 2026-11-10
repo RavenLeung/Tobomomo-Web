@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+
+# Generated single-file builds: keep them tracked, but avoid enormous diffs.
+nopcommerce/dist/*.html -diff linguist-generated=true
+kinu-site/preview-*.jpg binary
+nopcommerce/preview-*.jpg binary
