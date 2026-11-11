@@ -5,7 +5,7 @@
 为了适配 nopCommerce 的 topic 页面，这一版做了三件事：
 
 1. **所有资源内嵌**：图片、字体、CSS 全部以 base64 写进 HTML，不依赖任何外部文件。
-2. **没有 JavaScript**：不依赖滚动动画、菜单脚本或 jQuery；topic 编辑器即使过滤 `<script>` 也不影响页面内容。
+2. **没有外部框架**：不依赖 jQuery 或任何 CDN。`PROLOGUE / THE NAME` 使用一段内联 Canvas 脚本做丝绸流动背景；如果 topic 编辑器过滤 `<script>`，该区域会自动回退到静态 SVG 线条（保留很轻的 CSS 漂移）。
 3. **CSS 全部收在 `#kinu-topic` 下**：不会污染 nopCommerce 主题的 header、footer、按钮或全局 `h2`、`img`、`a` 样式。
 
 ## 文件说明
@@ -14,7 +14,8 @@
 | --- | --- |
 | `dist/kinu-nopcommerce-topic.html` | **主文件**。直接粘贴到 topic 的 HTML/源码模式。从 `<style>` 到最后一个 `</div>` 全部复制。 |
 | `dist/kinu-standalone.html` | 完整 HTML 文档。用于本地预览、直接上传到 `wwwroot`、或 iframe 引用。 |
-| `preview-desktop.jpg` / `preview-mobile.jpg` | 页面预览 |
+| `preview-desktop.jpg` / `preview-mobile.jpg` | 页面首屏预览 |
+| `preview-prologue.jpg` / `preview-prologue-mobile.jpg` | PROLOGUE 丝绸背景预览 |
 | `topic.html` / `topic.css` / `build.py` | 可编辑源文件；修改后运行 `python3 build.py` 重新生成。 |
 | `assets/` | 单文件版使用的压缩图片和字体（构建时会被 base64 内嵌）；字体授权文本在 `assets/fonts/licenses/`。 |
 
@@ -49,13 +50,31 @@ JA2 的主题里有：
 
 ### 注意：编辑器过滤
 
-nopCommerce 4.x 后台的富文本编辑器是 Summernote。它的 code view 默认会过滤 `<script>`，但同一段 HTML 里的 `<style>` 通常可以保留；本页没有任何 `<script>`，所以直接粘贴的兼容性相对好。不同版本、不同 `RichEditorAllowJavaScript` 配置下仍可能有差异，保存后请检查：
+nopCommerce 4.x 后台的富文本编辑器是 Summernote。它的 code view 默认会过滤 `<script>`，但同一段 HTML 里的 `<style>` 通常可以保留。现在 PROLOGUE 包含一段 Canvas 脚本；如果这段脚本被过滤，SVG 回退层仍会显示，但 Canvas 的路径起伏不会运行。不同版本、不同 `RichEditorAllowJavaScript` 配置下仍可能有差异，保存后请检查：
 
 - 完全没样式 → 编辑器把 `<style>` 过滤了
 - 样式在、图片空白 → 编辑器过滤了 base64 图片
 - 样式和图片都在，但个别字体不对 → 字体被过滤，页面会回退到系统衬线体，布局仍完整
 
 如果出现前两种情况，直接用方式 B，不要和编辑器硬碰。
+
+### PROLOGUE / 丝绸流动背景
+
+`PROLOGUE / THE NAME` 这一节现在包含：
+
+- 一个全宽 Canvas，线条路径每帧重新计算，缓慢起伏
+- 一个内联 SVG 回退层，脚本不可用时仍能看到线条
+- 顶层 `kn-manifesto` 已改成全宽背景，内部 `.kn-inner` 继续控制正文宽度
+
+这带来一个取舍：Canvas 需要一小段内联 JavaScript。如果 nopCommerce 的编辑器过滤 `<script>`，Canvas 不会启动，回退的 SVG 线条仍会显示，并保留很轻的 CSS 平移。
+
+如果你需要在 topic 里保留完整的 Canvas 流动效果，选一个：
+
+1. 在 nopCommerce 后台允许该编辑器执行 JavaScript / 不过滤 `<script>`
+2. 使用方式 B，把 `kinu-standalone.html` 上传到 `wwwroot`
+3. 把这段 Canvas 脚本放到主题的 JS 文件里，topic 只保留 HTML 和 SVG
+
+如果不希望引入任何 JS，删除 topic 里的 `<script>` 和 `<canvas>` 即可，SVG 回退层会单独工作。
 
 ## 方式 B：上传完整文件（最稳）
 
@@ -126,7 +145,7 @@ python3 build.py
 
 ## 兼容性
 
-- 无外部请求、无 JavaScript、无 jQuery。
+- 无外部请求、无 jQuery；PROLOGUE 的 Canvas 动画使用一段内联 JS，没有 JS 时回退到 SVG。
 - CSS 全部限定在 `#kinu-topic` 内，已用一套模拟店铺主题（全局修改 `h2`、`p`、`a`、`img`）验证过隔离性。
 - 响应式：桌面 / 平板 / 手机。
 - 支持 `prefers-reduced-motion`。

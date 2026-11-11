@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KINU — Silk Flow / Canvas Study</title>
+<style>
+  :root {
+    --paper: #f3efe6;
+    --ink: #1d211b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: multiply;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 620px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.55), transparent 42%),
+      linear-gradient(135deg, #f6f2e9 0%, #f2eee5 52%, #eee8dd 100%);
+  }
+  #silk {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+  }
+  .chrome {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(18px, 4.4vw, 54px);
+    pointer-events: none;
+  }
+  .top, .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 20px;
+    letter-spacing: .24em;
+  }
+  .seal {
+    display: inline-grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+  }
+  .seal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: rgba(29, 33, 27, .6);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .meta::before {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: currentColor;
+    opacity: .5;
+  }
+  .center {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    text-align: center;
+  }
+  .center-copy {
+    margin: 0;
+    color: rgba(29, 33, 27, .62);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: .03em;
+    text-align: center;
+  }
+  .bottom {
+    color: rgba(29, 33, 27, .48);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .pause {
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgba(29, 33, 27, .58);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .pause:hover { color: var(--ink); }
+  .pause:focus-visible { outline: 1px solid rgba(29,33,27,.5); outline-offset: 4px; }
+  @media (max-width: 600px) {
+    .stage { min-height: 560px; }
+    .chrome { padding: 18px 20px 22px; }
+    .brand { font-size: 17px; gap: 8px; }
+    .seal { width: 24px; height: 24px; }
+    .meta { font-size: 7.5px; letter-spacing: .14em; gap: 8px; }
+    .meta::before { width: 20px; }
+    .center-copy { font-size: 16px; }
+    .bottom { font-size: 7.5px; letter-spacing: .1em; }
+    .pause { font-size: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pause { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <canvas id="silk" aria-hidden="true"></canvas>
+
+  <div class="chrome">
+    <div class="top">
+      <div class="brand"><span class="seal"><img src="data:image/png;base64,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" alt=""></span>KINU</div>
+      <div class="meta">Silk flow / 02</div>
+    </div>
+
+    <div class="center">
+      <p class="center-copy">A quiet field for the page.</p>
+    </div>
+
+    <div class="bottom">
+      <span>Canvas flow · 2026</span>
+      <button class="pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const canvas = document.getElementById("silk");
+  const ctx = canvas.getContext("2d");
+  const pauseButton = document.querySelector(".pause");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let margin = 0;
+  let sageGradient = null;
+  let copperGradient = null;
+  let elapsed = 0;
+  let last = performance.now();
+  let paused = reduceMotion.matches;
+
+  const palette = {
+    sage: [88, 102, 79],
+    copper: [156, 111, 82]
+  };
+
+  /*
+   * base / slope / amplitude values are fractions of canvas height.
+   * f1/f2 are wave counts across the width; s1/s2 are drift speeds.
+   */
+  const groups = [
+    {
+      color: "sage",
+      alpha: 0.68,
+      width: 1.05,
+      lines: Array.from({ length: 6 }, (_, i) => ({
+        base: 0.08 + i * 0.042,
+        slope: 0.14,
+        a1: 0.032,
+        f1: 1.08,
+        s1: 0.055,
+        p1: 0.32 + i * 0.62,
+        a2: 0.012,
+        f2: 2.7,
+        s2: -0.07,
+        p2: 1.1 + i * 0.48
+      }))
+    },
+    {
+      color: "sage",
+      alpha: 0.54,
+      width: 0.85,
+      lines: Array.from({ length: 6 }, (_, i) => ({
+        base: 0.66 + i * 0.043,
+        slope: -0.13,
+        a1: 0.036,
+        f1: 0.94,
+        s1: 0.045,
+        p1: 0.7 + i * 0.57,
+        a2: 0.014,
+        f2: 2.25,
+        s2: 0.08,
+        p2: 0.2 + i * 0.41
+      }))
+    },
+    {
+      color: "sage",
+      alpha: 0.44,
+      width: 0.65,
+      lines: Array.from({ length: 4 }, (_, i) => ({
+        base: 0.40 + i * 0.045,
+        slope: 0.055,
+        a1: 0.018,
+        f1: 1.42,
+        s1: -0.04,
+        p1: 0.15 + i * 0.8,
+        a2: 0.007,
+        f2: 3.1,
+        s2: 0.065,
+        p2: 1.4 + i * 0.55
+      }))
+    },
+    {
+      color: "copper",
+      alpha: 0.38,
+      width: 0.8,
+      lines: [
+        { base: 0.49, slope: 0.22, a1: 0.04, f1: 0.72, s1: 0.05, p1: 0.9, a2: 0.012, f2: 1.9, s2: -0.055, p2: 0.3 },
+        { base: 0.56, slope: 0.18, a1: 0.035, f1: 0.78, s1: 0.045, p1: 1.6, a2: 0.01, f2: 2.05, s2: -0.06, p2: 1.2 }
+      ]
+    }
+  ];
+
+  const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`;
+
+  function makeGradient(rgb) {
+    const g = ctx.createLinearGradient(-margin, 0, width + margin, 0);
+    g.addColorStop(0, rgba(rgb, 0));
+    g.addColorStop(0.10, rgba(rgb, 0.32));
+    g.addColorStop(0.36, rgba(rgb, 0.26));
+    g.addColorStop(0.66, rgba(rgb, 0.19));
+    g.addColorStop(0.90, rgba(rgb, 0.07));
+    g.addColorStop(1, rgba(rgb, 0));
+    return g;
+  }
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    margin = width * 0.16;
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    sageGradient = makeGradient(palette.sage);
+    copperGradient = makeGradient(palette.copper);
+
+    draw(elapsed);
+  }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, width, height);
+    const points = 128;
+
+    for (const group of groups) {
+      const gradient = group.color === "copper" ? copperGradient : sageGradient;
+
+      for (const line of group.lines) {
+        const path = new Path2D();
+        let first = true;
+
+        for (let i = 0; i <= points; i++) {
+          const u = i / points;
+          const x = -margin + (width + margin * 2) * u;
+          const wave1 = Math.sin(Math.PI * 2 * (line.f1 * u + line.s1 * time) + line.p1);
+          const wave2 = Math.sin(Math.PI * 2 * (line.f2 * u + line.s2 * time) + line.p2);
+          const y = height * (
+            line.base +
+            line.slope * (u - 0.5) +
+            line.a1 * wave1 +
+            line.a2 * wave2
+          );
+
+          if (first) {
+            path.moveTo(x, y);
+            first = false;
+          } else {
+            path.lineTo(x, y);
+          }
+        }
+
+        // A wide, almost invisible pass gives each line a soft silk halo.
+        ctx.globalAlpha = group.alpha * 0.14;
+        ctx.lineWidth = group.width * 4.2;
+        ctx.strokeStyle = gradient;
+        ctx.stroke(path);
+
+        // The line itself.
+        ctx.globalAlpha = group.alpha;
+        ctx.lineWidth = group.width;
+        ctx.stroke(path);
+      }
+    }
+
+    ctx.globalAlpha = 1;
+  }
+
+  function setPaused(value) {
+    paused = value;
+    pauseButton.textContent = paused ? "Play" : "Pause";
+    pauseButton.setAttribute("aria-pressed", String(paused));
+  }
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    if (!paused && !document.hidden) {
+      elapsed += dt;
+      draw(elapsed);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  pauseButton.addEventListener("click", () => setPaused(!paused));
+
+  reduceMotion.addEventListener?.("change", (event) => {
+    setPaused(event.matches);
+  });
+
+  window.addEventListener("resize", resize, { passive: true });
+
+  setPaused(reduceMotion.matches);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

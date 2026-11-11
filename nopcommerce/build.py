@@ -54,7 +54,7 @@ def main() -> None:
     fragment = (
         "<!-- KINU / 絹 — nopCommerce topic embed.\n"
         "     Paste this whole file into the topic HTML/source view.\n"
-        "     No JavaScript, no external images, no external CSS. -->\n"
+        "     Inline Canvas with SVG fallback. No external images or CSS. -->\n"
         "<style>\n" + css + "\n</style>\n" + body
     )
     (DIST / "kinu-nopcommerce-topic.html").write_text(fragment, encoding="utf-8")

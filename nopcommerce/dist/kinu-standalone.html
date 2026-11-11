@@ -600,8 +600,66 @@
 
 /* Manifesto ------------------------------------------------- */
 #kinu-topic .kn-manifesto {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-top: clamp(60px, 8.5vw, 112px);
   padding-bottom: clamp(75px, 10vw, 132px);
+  background: var(--kn-paper);
+}
+
+#kinu-topic .kn-manifesto > .kn-inner {
+  position: relative;
+  z-index: 2;
+}
+
+#kinu-topic .kn-manifesto__canvas,
+#kinu-topic .kn-manifesto__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%);
+}
+
+#kinu-topic .kn-manifesto__canvas {
+  opacity: 0;
+  transition: opacity 1.2s var(--kn-ease);
+}
+
+#kinu-topic .kn-silk-ready .kn-manifesto__canvas {
+  opacity: 1;
+}
+
+#kinu-topic .kn-manifesto__fallback {
+  opacity: .72;
+  transition: opacity .8s var(--kn-ease);
+}
+
+#kinu-topic .kn-silk-ready .kn-manifesto__fallback {
+  opacity: 0;
+}
+
+#kinu-topic .kn-manifesto__fallback path {
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#kinu-topic .kn-manifesto__fallback-lines {
+  transform-origin: center;
+  animation: kn-silk-fallback 38s ease-in-out infinite alternate;
+}
+
+@keyframes kn-silk-fallback {
+  from { transform: translate3d(-18px, 4px, 0); }
+  to   { transform: translate3d(18px, -4px, 0); }
 }
 
 #kinu-topic .kn-name-grid {
@@ -765,7 +823,7 @@
   top: 0.5%;
   left: 3%;
   z-index: 2;
-  color: rgba(24, 27, 23, 0.5);
+  color: var(--kn-muted);
   font-family: "KINU Cormorant", serif;
   font-size: 9px;
   font-weight: 600;
@@ -1659,7 +1717,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   #kinu-topic .kn-hero__scoop,
-  #kinu-topic .kn-ticker__track {
+  #kinu-topic .kn-ticker__track,
+  #kinu-topic .kn-manifesto__fallback-lines {
     animation: none;
   }
 
@@ -1745,8 +1804,35 @@
     </div>
   </div>
 
-  <div class="kn-inner">
-    <section class="kn-manifesto" id="kinu-name" aria-labelledby="kinu-name-title">
+  <section class="kn-manifesto" id="kinu-name" aria-labelledby="kinu-name-title">
+    <canvas class="kn-manifesto__canvas" id="kinu-silk-canvas" aria-hidden="true"></canvas>
+    <svg class="kn-manifesto__fallback" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="knFallbackSage" gradientUnits="userSpaceOnUse" x1="-220" y1="0" x2="1820" y2="0">
+          <stop offset="0" stop-color="#58664f" stop-opacity="0"/>
+          <stop offset=".12" stop-color="#58664f" stop-opacity=".3"/>
+          <stop offset=".45" stop-color="#58664f" stop-opacity=".22"/>
+          <stop offset=".8" stop-color="#58664f" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#58664f" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="knFallbackCopper" gradientUnits="userSpaceOnUse" x1="-220" y1="0" x2="1820" y2="0">
+          <stop offset="0" stop-color="#9c6f52" stop-opacity="0"/>
+          <stop offset=".2" stop-color="#9c6f52" stop-opacity=".2"/>
+          <stop offset=".58" stop-color="#9c6f52" stop-opacity=".14"/>
+          <stop offset="1" stop-color="#9c6f52" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g class="kn-manifesto__fallback-lines">
+        <path d="M -200 220 C 140 120 420 360 740 300 S 1260 120 1800 260" stroke="url(#knFallbackSage)"/>
+        <path d="M -200 305 C 160 205 380 440 720 370 S 1240 200 1800 330" stroke="url(#knFallbackSage)"/>
+        <path d="M -200 610 C 180 520 470 710 800 640 S 1300 500 1800 620" stroke="url(#knFallbackSage)"/>
+        <path d="M -200 690 C 200 600 450 790 790 720 S 1280 580 1800 690" stroke="url(#knFallbackSage)"/>
+        <path d="M -200 840 C 200 760 460 900 800 840 S 1300 720 1800 810" stroke="url(#knFallbackSage)"/>
+        <path d="M -200 470 C 180 390 410 560 780 500 S 1320 370 1800 470" stroke="url(#knFallbackCopper)"/>
+      </g>
+    </svg>
+
+    <div class="kn-inner">
       <div class="kn-topline">
         <span class="kn-eyebrow">PROLOGUE / THE NAME</span>
         <span class="kn-eyebrow kn-eyebrow--muted">KINU 絹</span>
@@ -1786,8 +1872,10 @@
           </div>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
+
+
 
   <section class="kn-gelato" id="kinu-gelato" aria-labelledby="kinu-gelato-title">
     <div class="kn-inner">
@@ -1996,6 +2084,152 @@
     </div>
   </div>
 
+
+  <script>
+  (() => {
+    "use strict";
+
+    const section = document.getElementById("kinu-name");
+    const canvas = document.getElementById("kinu-silk-canvas");
+    if (!section || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const palette = { sage: [88, 102, 79], copper: [156, 111, 82] };
+    let width = 0, height = 0, dpr = 1, margin = 0;
+    let sageGradient = null, copperGradient = null;
+    let elapsed = 0, last = performance.now();
+    let visible = true, started = false;
+
+    const groups = [
+      {
+        color: "sage", alpha: .48, width: .9,
+        lines: Array.from({ length: 4 }, (_, i) => ({
+          base: .15 + i * .055, slope: .08,
+          a1: .025, f1: 1.05, s1: .035, p1: .3 + i * .7,
+          a2: .009, f2: 2.6, s2: -.045, p2: 1.2 + i * .5
+        }))
+      },
+      {
+        color: "sage", alpha: .38, width: .75,
+        lines: Array.from({ length: 4 }, (_, i) => ({
+          base: .58 + i * .055, slope: -.07,
+          a1: .028, f1: .92, s1: .03, p1: .7 + i * .62,
+          a2: .01, f2: 2.25, s2: .05, p2: .4 + i * .44
+        }))
+      },
+      {
+        color: "sage", alpha: .3, width: .6,
+        lines: Array.from({ length: 3 }, (_, i) => ({
+          base: .43 + i * .05, slope: .03,
+          a1: .014, f1: 1.45, s1: -.025, p1: .2 + i * .8,
+          a2: .006, f2: 3.05, s2: .04, p2: 1.5 + i * .55
+        }))
+      },
+      {
+        color: "copper", alpha: .3, width: .7,
+        lines: [{
+          base: .51, slope: .1, a1: .03, f1: .72, s1: .035, p1: 1,
+          a2: .01, f2: 1.9, s2: -.04, p2: .6
+        }]
+      }
+    ];
+
+    const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`;
+
+    function makeGradient(rgb) {
+      const g = ctx.createLinearGradient(-margin, 0, width + margin, 0);
+      g.addColorStop(0, rgba(rgb, 0));
+      g.addColorStop(.12, rgba(rgb, .3));
+      g.addColorStop(.4, rgba(rgb, .23));
+      g.addColorStop(.72, rgba(rgb, .15));
+      g.addColorStop(.92, rgba(rgb, .05));
+      g.addColorStop(1, rgba(rgb, 0));
+      return g;
+    }
+
+    function resize() {
+      width = section.clientWidth;
+      height = section.clientHeight;
+      if (!width || !height) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      margin = width * .12;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      sageGradient = makeGradient(palette.sage);
+      copperGradient = makeGradient(palette.copper);
+      draw(elapsed);
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, width, height);
+      const points = 96;
+      for (const group of groups) {
+        const gradient = group.color === "copper" ? copperGradient : sageGradient;
+        for (const line of group.lines) {
+          const path = new Path2D();
+          for (let i = 0; i <= points; i++) {
+            const u = i / points;
+            const x = -margin + (width + margin * 2) * u;
+            const wave1 = Math.sin(Math.PI * 2 * (line.f1 * u + line.s1 * time) + line.p1);
+            const wave2 = Math.sin(Math.PI * 2 * (line.f2 * u + line.s2 * time) + line.p2);
+            const y = height * (line.base + line.slope * (u - .5) + line.a1 * wave1 + line.a2 * wave2);
+            if (i === 0) path.moveTo(x, y); else path.lineTo(x, y);
+          }
+          ctx.globalAlpha = group.alpha * .12;
+          ctx.lineWidth = group.width * 4;
+          ctx.strokeStyle = gradient;
+          ctx.stroke(path);
+          ctx.globalAlpha = group.alpha;
+          ctx.lineWidth = group.width;
+          ctx.stroke(path);
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (!started) {
+        started = true;
+        section.classList.add("kn-silk-ready");
+      }
+    }
+
+    function loop(now) {
+      const dt = Math.min((now - last) / 1000, .05);
+      last = now;
+      if (!reduceMotion.matches && visible && !document.hidden) {
+        elapsed += dt;
+        draw(elapsed);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    if (reduceMotion.matches) {
+      resize();
+      return;
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+      }, { rootMargin: "120px 0px" }).observe(section);
+    }
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(resize).observe(section);
+    } else {
+      window.addEventListener("resize", resize, { passive: true });
+    }
+
+    resize();
+    requestAnimationFrame(loop);
+  })();
+  </script>
 </div>
 
 </body>
