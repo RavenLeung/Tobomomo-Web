@@ -604,10 +604,19 @@
 #kinu-topic .kn-ticker__track {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 0;
   width: max-content;
   height: 100%;
   animation: kn-marquee 44s linear infinite;
+}
+
+#kinu-topic .kn-ticker__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 28px;
+  height: 100%;
+  padding-right: 28px;
 }
 
 #kinu-topic .kn-ticker__track span {
@@ -1216,7 +1225,7 @@
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-12.5%, 0, 0);
   }
 }
 
@@ -1453,8 +1462,9 @@
     height: 41px;
   }
 
-  #kinu-topic .kn-ticker__track {
+  #kinu-topic .kn-ticker__group {
     gap: 20px;
+    padding-right: 20px;
   }
 
   #kinu-topic .kn-manifesto {

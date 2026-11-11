@@ -617,10 +617,19 @@
 #kinu-topic .kn-ticker__track {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 0;
   width: max-content;
   height: 100%;
   animation: kn-marquee 44s linear infinite;
+}
+
+#kinu-topic .kn-ticker__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 28px;
+  height: 100%;
+  padding-right: 28px;
 }
 
 #kinu-topic .kn-ticker__track span {
@@ -1229,7 +1238,7 @@
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-12.5%, 0, 0);
   }
 }
 
@@ -1466,8 +1475,9 @@
     height: 41px;
   }
 
-  #kinu-topic .kn-ticker__track {
+  #kinu-topic .kn-ticker__group {
     gap: 20px;
+    padding-right: 20px;
   }
 
   #kinu-topic .kn-manifesto {
@@ -1824,13 +1834,34 @@
 
   <div class="kn-ticker" aria-hidden="true">
     <div class="kn-ticker__track">
-      <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
-      <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
+      <div class="kn-ticker__group">
+        <span>SILKEN TOFU GELATO</span><i>◆</i><span>JAPANESE MATCHA</span><i>◆</i><span>PLANT-BASED</span><i>◆</i><span>EIGHT FLAVOURS</span><i>◆</i><span>SMOOTH BY NATURE</span><i>◆</i>
+      </div>
     </div>
   </div>
 
-  <section class="kn-manifesto" id="kinu-name" aria-labelledby="kinu-name-title">
-    <div class="kn-inner">
+  <div class="kn-inner">
       <div class="kn-topline">
         <span class="kn-eyebrow">PROLOGUE / THE NAME</span>
         <span class="kn-eyebrow kn-eyebrow--muted">KINU 絹</span>
