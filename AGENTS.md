@@ -2,7 +2,7 @@
 
 ## Do not read generated single-file builds
 
-`nopcommerce/dist/kinu-nopcommerce-topic.html` and `nopcommerce/dist/kinu-standalone.html` are build artifacts. They contain every image and font as a base64 data URI. Opening them, printing them, or showing a full `git diff` consumes a large amount of context and provides no useful source information.
+`nopcommerce/dist/kinu-nopcommerce-topic.html` and `nopcommerce/dist/kinu-standalone.html` are build artifacts. They contain the fonts as base64 data URIs, and the HTML/CSS is generated. Images now load from Webimage URLs. Opening them or showing a full `git diff` provides no useful source information.
 
 Rules:
 

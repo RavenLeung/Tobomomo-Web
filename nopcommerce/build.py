@@ -16,19 +16,24 @@ FONT_FILES = {
     "__FONT_NOTO__": ("font/woff2", FONTS / "noto-serif-sc.woff2"),
 }
 
-IMAGE_FILES = {
-    "__IMG_SEAL_INK__": ("image/png", ASSETS / "seal-ink.png"),
-    "__IMG_HERO__": ("image/webp", ASSETS / "hero-matcha.webp"),
-    "__IMG_MATCHA__": ("image/webp", ASSETS / "gelato-matcha.webp"),
-    "__IMG_HOJICHA__": ("image/webp", ASSETS / "gelato-hojicha.webp"),
-    "__IMG_BLACK_SESAME__": ("image/webp", ASSETS / "gelato-black-sesame.webp"),
-    "__IMG_YUZU__": ("image/webp", ASSETS / "gelato-yuzu.webp"),
-    "__IMG_STRAWBERRY__": ("image/webp", ASSETS / "gelato-strawberry.webp"),
-    "__IMG_WHITE_MISO__": ("image/webp", ASSETS / "gelato-white-miso.webp"),
-    "__IMG_RED_MISO__": ("image/webp", ASSETS / "gelato-red-miso.webp"),
-    "__IMG_DARK_CHOCOLATE__": ("image/webp", ASSETS / "gelato-dark-chocolate.webp"),
-    "__IMG_PACKAGING__": ("image/webp", ASSETS / "matcha-packaging.webp"),
-    "__IMG_SEAL_CREAM__": ("image/png", ASSETS / "seal-cream.png"),
+# All images are served from the Webimage folder on the store host.
+# Local assets remain in the repo as source fallbacks, but are not inlined.
+IMAGE_FILES = {}
+
+# Temporary mappings are intentional until the missing files are uploaded.
+REMOTE_IMAGES = {
+    "__IMG_SEAL_INK__": "https://ja2square.com.au/webimage/KINU.PNG",
+    "__IMG_SEAL_CREAM__": "https://ja2square.com.au/webimage/KINU.PNG",
+    "__IMG_HERO__": "https://ja2square.com.au/webimage/matcha-tofu-gelato-transparent.png",
+    "__IMG_PACKAGING__": "https://ja2square.com.au/webimage/matcha-packaging.webp",
+    "__IMG_HOJICHA__": "https://ja2square.com.au/webimage/red-miso-tofu-gelato-transparent.png",
+    "__IMG_MATCHA__": "https://ja2square.com.au/webimage/matcha-tofu-gelato-transparent.png",
+    "__IMG_BLACK_SESAME__": "https://ja2square.com.au/webimage/black-sesame-ice-cream-transparent.png",
+    "__IMG_YUZU__": "https://ja2square.com.au/webimage/yuzu-tofu-gelato-transparent.png",
+    "__IMG_STRAWBERRY__": "https://ja2square.com.au/webimage/strawberry-tofu-gelato-transparent.png",
+    "__IMG_WHITE_MISO__": "https://ja2square.com.au/webimage/white-miso-tofu-gelato-transparent.png",
+    "__IMG_RED_MISO__": "https://ja2square.com.au/webimage/red-miso-tofu-gelato-transparent.png",
+    "__IMG_DARK_CHOCOLATE__": "https://ja2square.com.au/webimage/dark-chocolate-tofu-gelato-transparent.png",
 }
 
 
@@ -45,7 +50,10 @@ def main() -> None:
         css = css.replace(token, data_uri(mime, path))
         body = body.replace(token, data_uri(mime, path))
 
-    leftovers = [t for t in [*FONT_FILES, *IMAGE_FILES] if t in css or t in body]
+    for token, url in REMOTE_IMAGES.items():
+        body = body.replace(token, url)
+
+    leftovers = [t for t in [*FONT_FILES, *IMAGE_FILES, *REMOTE_IMAGES] if t in css or t in body]
     if leftovers:
         raise SystemExit(f"Unreplaced tokens: {leftovers}")
 
@@ -54,7 +62,7 @@ def main() -> None:
     fragment = (
         "<!-- KINU / 絹 — nopCommerce topic embed.\n"
         "     Paste this whole file into the topic HTML/source view.\n"
-        "     Inline Canvas with SVG fallback. No external images or CSS. -->\n"
+        "     Inline Canvas with SVG fallback. Images load from Webimage. -->\n"
         "<style>\n" + css + "\n</style>\n" + body
     )
     (DIST / "kinu-nopcommerce-topic.html").write_text(fragment, encoding="utf-8")
