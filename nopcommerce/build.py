@@ -1,26 +1,38 @@
 #!/usr/bin/env python3
-"""Build the self-contained KINU nopCommerce topic embed."""
+"""Build the KINU nopCommerce topic embed and standalone page.
+
+Fonts come from Google Fonts (loaded via <link> in the standalone page and
+@import at the top of the topic stylesheet). Images come from Webimage.
+"""
 from __future__ import annotations
 
-import base64
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-ASSETS = ROOT / "assets"
-FONTS = ASSETS / "fonts"
 
-FONT_FILES = {
-    "__FONT_CORMORANT__": ("font/woff2", FONTS / "cormorant-garamond.woff2"),
-    "__FONT_CORMORANT_ITALIC__": ("font/woff2", FONTS / "cormorant-garamond-italic.woff2"),
-    "__FONT_NOTO__": ("font/woff2", FONTS / "noto-serif-sc.woff2"),
-}
+CORMORANT_URL = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700"
+    "&display=swap"
+)
+NOTO_URL = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Noto+Serif+SC:wght@200..600"
+    "&display=swap"
+)
+FONT_IMPORT = (
+    f'@import url("{CORMORANT_URL}");\n'
+    f'@import url("{NOTO_URL}");\n\n'
+)
+FONT_LINKS = (
+    '  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    f'  <link rel="stylesheet" href="{CORMORANT_URL.replace("&", "&amp;")}">\n'
+    f'  <link rel="stylesheet" href="{NOTO_URL.replace("&", "&amp;")}">\n'
+)
 
 # All images are served from the Webimage folder on the store host.
-# Local assets remain in the repo as source fallbacks, but are not inlined.
-IMAGE_FILES = {}
-
-# Temporary mappings are intentional until the missing files are uploaded.
 REMOTE_IMAGES = {
     "__IMG_SEAL_INK__": "https://ja2square.com.au/webimage/KINU.PNG",
     "__IMG_SEAL_CREAM__": "https://ja2square.com.au/webimage/KINU.PNG",
@@ -37,33 +49,28 @@ REMOTE_IMAGES = {
 }
 
 
-def data_uri(mime: str, path: Path) -> str:
-    payload = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{payload}"
-
-
 def main() -> None:
     css = (ROOT / "topic.css").read_text(encoding="utf-8")
     body = (ROOT / "topic.html").read_text(encoding="utf-8")
 
-    for token, (mime, path) in {**FONT_FILES, **IMAGE_FILES}.items():
-        css = css.replace(token, data_uri(mime, path))
-        body = body.replace(token, data_uri(mime, path))
-
     for token, url in REMOTE_IMAGES.items():
         body = body.replace(token, url)
 
-    leftovers = [t for t in [*FONT_FILES, *IMAGE_FILES, *REMOTE_IMAGES] if t in css or t in body]
+    leftovers = [token for token in REMOTE_IMAGES if token in css or token in body]
     if leftovers:
-        raise SystemExit(f"Unreplaced tokens: {leftovers}")
+        raise SystemExit(f"Unreplaced image tokens: {leftovers}")
+    if "@font-face" in css or "data:font" in css or "__FONT" in css:
+        raise SystemExit("Fonts must not be embedded in topic.css.")
+    if "assets/fonts" in css or "assets/fonts" in body:
+        raise SystemExit("Local font reference found.")
 
     DIST.mkdir(exist_ok=True)
 
     fragment = (
         "<!-- KINU / 絹 — nopCommerce topic embed.\n"
         "     Paste this whole file into the topic HTML/source view.\n"
-        "     Inline Canvas with SVG fallback. Images load from Webimage. -->\n"
-        "<style>\n" + css + "\n</style>\n" + body
+        "     Google Fonts via @import. Images load from Webimage. -->\n"
+        "<style>\n" + FONT_IMPORT + css + "\n</style>\n" + body
     )
     (DIST / "kinu-nopcommerce-topic.html").write_text(fragment, encoding="utf-8")
 
@@ -79,7 +86,8 @@ def main() -> None:
         '  <meta property="og:title" content="KINU 絹 — Softness, made visible.">\n'
         '  <meta property="og:description" content="Silken tofu gelato in eight flavours, and premium Japanese matcha. Vegan and dairy-free.">\n'
         '  <meta name="theme-color" content="#f2eee5">\n'
-        "  <style>\n"
+        + FONT_LINKS
+        + "  <style>\n"
         "    html, body { margin: 0; padding: 0; background: #f2eee5; }\n"
         + css
         + "\n  </style>\n"
@@ -92,7 +100,7 @@ def main() -> None:
 
     for name in ("kinu-nopcommerce-topic.html", "kinu-standalone.html"):
         path = DIST / name
-        print(f"{name}: {path.stat().st_size / 1024 / 1024:.2f} MB")
+        print(f"{name}: {path.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

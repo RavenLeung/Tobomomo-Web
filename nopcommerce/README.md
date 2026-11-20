@@ -4,7 +4,7 @@
 
 为了适配 nopCommerce 的 topic 页面，这一版做了三件事：
 
-1. **图片走 Webimage**：所有页面图片现在从 `https://ja2square.com.au/webimage/` 加载；只有字体仍以 base64 内嵌。
+1. **图片走 Webimage**：所有页面图片从 `https://ja2square.com.au/webimage/` 加载。字体改为 Google Fonts：独立页用 `<link>`，topic 片段在 `<style>` 顶部用 `@import`，不再内嵌 woff2。
 2. **没有外部框架**：不依赖 jQuery 或任何 CDN。Hero 左栏正文下方使用一段内联 Canvas 脚本做丝绸流动背景；如果 topic 编辑器过滤 `<script>`，该区域会自动回退到静态 SVG 线条（保留很轻的 CSS 漂移）。
 3. **CSS 全部收在 `#kinu-topic` 下**：不会污染 nopCommerce 主题的 header、footer、按钮或全局 `h2`、`img`、`a` 样式。
 
@@ -47,9 +47,9 @@
 | `dist/kinu-standalone.html` | 完整 HTML 文档。用于本地预览、直接上传到 `wwwroot`、或 iframe 引用。 |
 | `preview-desktop.jpg` / `preview-mobile.jpg` | Hero 丝绸背景预览 |
 | `topic.html` / `topic.css` / `build.py` | 可编辑源文件；修改后运行 `python3 build.py` 重新生成。 |
-| `assets/` | 本地源图片和字体；图片不再内嵌，字体仍会内嵌。字体授权文本在 `assets/fonts/licenses/`。 |
+| `assets/` | 本地源图片（seal 等）；页面图片使用 Webimage URL，字体使用 Google Fonts。 |
 
-当前主文件大小约 **0.37 MB**（所有图片改为远程 URL 后）。
+当前主文件大小约 **0.06 MB**（图片和字体都改为远程加载后）。
 
 ## 方式 A：直接粘贴进 Topic（推荐先试）
 
@@ -83,8 +83,8 @@ JA2 的主题里有：
 nopCommerce 4.x 后台的富文本编辑器是 Summernote。它的 code view 默认会过滤 `<script>`，但同一段 HTML 里的 `<style>` 通常可以保留。现在 Hero 左栏包含一段 Canvas 脚本；如果这段脚本被过滤，SVG 回退层仍会显示，但 Canvas 的路径起伏不会运行。不同版本、不同 `RichEditorAllowJavaScript` 配置下仍可能有差异，保存后请检查：
 
 - 完全没样式 → 编辑器把 `<style>` 过滤了
-- 样式在、图片空白 → 编辑器过滤了 base64 图片
-- 样式和图片都在，但个别字体不对 → 字体被过滤，页面会回退到系统衬线体，布局仍完整
+- 样式在、图片空白 → Webimage 图片 URL 不可达，或编辑器改写了 URL
+- 样式和图片都在，但字体不对 → Google Fonts 被拦截或 `@import` 被过滤，页面会回退到系统衬线体，布局仍完整
 
 如果出现前两种情况，直接用方式 B，不要和编辑器硬碰。
 
@@ -136,7 +136,7 @@ nopCommerce 4.x 后台的富文本编辑器是 Summernote。它的 code view 默
 ></iframe>
 ```
 
-桌面内容约 5900px，手机约 6200px；6500px 会留一点底部空白，但不会截断。更好的做法是让 topic 页面只放一个入口链接，避免 iframe 高度问题。
+桌面内容约 5600px，手机约 6000px；6500px 会留一点底部空白，但不会截断。更好的做法是让 topic 页面只放一个入口链接，避免 iframe 高度问题。
 
 ## 文案语气 / Voice
 
@@ -155,7 +155,7 @@ nopCommerce 4.x 后台的富文本编辑器是 Summernote。它的 code view 默
 
 - `topic.html` — 内容结构
 - `topic.css` — 视觉与响应式
-- `build.py` — 把图片和字体转成 base64 并生成 `dist/` 两个文件
+- `build.py` — 填入 Webimage URL、加入 Google Fonts `@import`，生成 `dist/` 两个文件
 
 重新构建：
 
@@ -180,6 +180,6 @@ python3 build.py
 - CSS 全部限定在 `#kinu-topic` 内，已用一套模拟店铺主题（全局修改 `h2`、`p`、`a`、`img`）验证过隔离性。
 - 响应式：桌面 / 平板 / 手机。
 - 支持 `prefers-reduced-motion`。
-- 字体：Cormorant Garamond、Noto Serif SC，均为 SIL Open Font License；授权文本在 `assets/fonts/licenses/`。
-- 单文件约 0.37 MB（不含远程图片），topic body 存在数据库里。远程图片是原始尺寸的 PNG，已用 lazy loading；如果页面变慢，建议上传 600–800px 的 WebP 版本。
+- 字体：Cormorant Garamond + Noto Serif SC，从 Google Fonts 加载；不再存放或内嵌字体文件。
+- 单文件约 0.06 MB（不含远程图片和字体），topic body 存在数据库里。远程图片是原始尺寸的 PNG，已用 lazy loading；如果页面变慢，建议上传 600–800px 的 WebP 版本。
 - standalone 文档语言为 `en-AU`，标题、描述、alt text 和 aria label 均为英文。

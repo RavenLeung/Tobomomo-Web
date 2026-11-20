@@ -4,29 +4,9 @@
    All selectors are namespaced under #kinu-topic.
    ========================================================= */
 
-@font-face {
-  font-family: "KINU Cormorant";
-  src: url("__FONT_CORMORANT__") format("woff2");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "KINU Cormorant";
-  src: url("__FONT_CORMORANT_ITALIC__") format("woff2");
-  font-weight: 300 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "KINU Noto Serif SC";
-  src: url("__FONT_NOTO__") format("woff2");
-  font-weight: 200 600;
-  font-style: normal;
-  font-display: swap;
-}
+/* Fonts: Cormorant Garamond and Noto Serif SC come from Google Fonts.
+   The standalone page links them in <head>; the topic build adds @import at
+   the top of this stylesheet. No font binaries are stored here. */
 
 /* nopCommerce topic page: let the brand page use the full viewport width.
    These two selectors only apply on the topic page where this style is printed. */
@@ -64,7 +44,7 @@
   container-type: inline-size;
   background: var(--kn-paper);
   color: var(--kn-ink);
-  font-family: "KINU Noto Serif SC", "Songti SC", "STSong", serif;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
   font-size: 15px;
   font-weight: 300;
   line-height: 1.9;
@@ -152,7 +132,7 @@
 
 /* Small shared type ----------------------------------------- */
 #kinu-topic .kn-eyebrow {
-  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
   font-size: 10px;
   font-weight: 600;
   line-height: 1.4;
@@ -165,7 +145,7 @@
 }
 
 #kinu-topic .kn-title {
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(38px, 5.1vw, 74px);
   font-size: clamp(38px, 5.1cqw, 74px);
   font-weight: 400;
@@ -188,7 +168,7 @@
 }
 
 #kinu-topic .kn-latin {
-  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
   font-size: clamp(25px, 2.3vw, 34px);
   font-size: clamp(25px, 2.3cqw, 34px);
   font-weight: 400;
@@ -236,7 +216,7 @@
 
 #kinu-topic .kn-brand__name {
   padding-left: 0.08em;
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 21px;
   font-weight: 500;
   line-height: 1;
@@ -280,7 +260,7 @@
 #kinu-topic .kn-bar__meta {
   justify-self: end;
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -379,7 +359,7 @@
 
 #kinu-topic .kn-hero__title {
   margin-top: clamp(25px, 4cqw, 42px);
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(58px, 7.5vw, 108px);
   font-size: clamp(58px, 7.5cqw, 108px);
   font-weight: 300;
@@ -398,7 +378,7 @@
 #kinu-topic .kn-hero__latin {
   margin-top: clamp(17px, 2.6cqw, 27px);
   color: var(--kn-soft);
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(21px, 2.1vw, 30px);
   font-size: clamp(21px, 2.1cqw, 30px);
   font-weight: 400;
@@ -454,7 +434,7 @@
   height: 44px;
   border: 1px solid var(--kn-line);
   border-radius: 50%;
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 16px;
   transition:
     color 0.4s var(--kn-ease),
@@ -514,7 +494,7 @@
   align-items: flex-start;
   gap: 8px;
   color: var(--kn-soft);
-  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
   font-size: 8.5px;
   font-weight: 500;
   line-height: 1.75;
@@ -542,7 +522,7 @@
 
 #kinu-topic .kn-hero-meta__line {
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -565,7 +545,7 @@
 }
 
 #kinu-topic .kn-stats dt {
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: clamp(24px, 2.2vw, 31px);
   font-weight: 400;
   line-height: 1;
@@ -585,7 +565,7 @@
 
 #kinu-topic .kn-hero-meta__scroll {
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -620,7 +600,7 @@
 }
 
 #kinu-topic .kn-ticker__track span {
-  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.24em;
@@ -686,7 +666,7 @@
   right: 4%;
   bottom: 4%;
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -704,7 +684,7 @@
 
 #kinu-topic .kn-name-body .kn-lede {
   color: var(--kn-ink);
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(22px, 2.1vw, 28px);
   font-size: clamp(22px, 2.1cqw, 28px);
   font-weight: 400;
@@ -724,7 +704,7 @@
   padding-left: 18px;
   border-left: 1px solid var(--kn-copper);
   color: var(--kn-ink) !important;
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 22px !important;
   font-style: italic;
   line-height: 1.45 !important;
@@ -743,7 +723,7 @@
   display: block;
   margin-bottom: 15px;
   color: var(--kn-copper);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -819,7 +799,7 @@
   left: 3%;
   z-index: 2;
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -847,7 +827,7 @@
 }
 
 #kinu-topic .kn-product__info h3 {
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 19px;
   font-weight: 500;
   line-height: 1.25;
@@ -858,7 +838,7 @@
   display: block;
   margin-top: 2px;
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -880,7 +860,7 @@
   padding-top: 15px;
   border-top: 1px solid var(--kn-line);
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
   font-size: 8px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -940,7 +920,7 @@
   gap: 18px;
   padding: 10px 3px 0;
   color: rgba(24, 27, 23, 0.69);
-  font-family: "KINU Cormorant", "KINU Noto Serif SC", serif;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
   font-size: 7.5px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -1019,7 +999,7 @@
 #kinu-topic .kn-tea__serving p {
   max-width: 390px;
   color: rgba(242, 238, 229, 0.85);
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(19px, 1.9vw, 25px);
   font-size: clamp(19px, 1.9cqw, 25px);
   font-weight: 400;
@@ -1103,7 +1083,7 @@
   position: relative;
   z-index: 1;
   color: var(--kn-muted);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 7.5px;
   font-weight: 600;
   line-height: 1.7;
@@ -1152,7 +1132,7 @@
   padding-top: clamp(55px, 9vw, 105px);
   padding-bottom: clamp(60px, 9vw, 110px);
   color: var(--kn-paper);
-  font-family: "KINU Cormorant", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(48px, 7.4vw, 112px);
   font-size: clamp(48px, 7.4cqw, 112px);
   font-weight: 400;
@@ -1182,7 +1162,7 @@
 #kinu-topic .kn-closing__meta p {
   margin-top: 6px;
   color: rgba(242, 238, 229, 0.52);
-  font-family: "KINU Cormorant", serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 11px;
   line-height: 1.65;
   letter-spacing: 0.04em;
