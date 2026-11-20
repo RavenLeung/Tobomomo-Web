@@ -1,0 +1,695 @@
+<!-- Tobomomo — Our Brands, nopCommerce topic fragment.
+     Paste into Content management → Topics → HTML/source view. -->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap");
+
+/* nopCommerce topic page: use the full viewport and hide the duplicate page title. */
+.page.topic-page > .page-title {
+  display: none;
+}
+
+#ph-topic .page-title {
+  display: none;
+}
+
+.page.topic-page > .page-body {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* tobomomo wraps topics in a centred 1200px card; remove it for this page. */
+#ph-topic.tobomomo-topic-panel {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+/* Tobomomo — Our Brands. Loaded from the topic fragment. */
+
+#our-brands {
+  --ob-paper: #f4efe4;
+  --ob-paper-warm: #efe8da;
+  --ob-ink: #1b1c17;
+  --ob-soft: #554f44;
+  --ob-muted: #6b6355;
+  --ob-line: rgba(27, 28, 23, 0.16);
+  --ob-kinu-bg: #f2eee5;
+  --ob-sage: #58664f;
+  --ob-copper: #855c44;
+  --ob-copper-light: #c69473;
+  --ob-deep: #16241b;
+  --ob-cream: #f7f2e6;
+  --ob-apricot: #df6b2b;
+  --ob-apricot-light: #f0a06a;
+  --ob-yuzu: #e9b93a;
+  --ob-jade: #2f7d4f;
+  --ob-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --ob-sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ob-pad: clamp(20px, 4.3vw, 62px);
+  --ob-max: 1340px;
+  --ob-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--ob-paper);
+  color: var(--ob-ink);
+  font-family: var(--ob-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#our-brands *,
+#our-brands *::before,
+#our-brands *::after {
+  box-sizing: border-box;
+}
+
+#our-brands h1,
+#our-brands h2,
+#our-brands p,
+#our-brands figure {
+  margin: 0;
+  padding: 0;
+}
+
+#our-brands h1,
+#our-brands h2 {
+  color: inherit;
+  font-family: var(--ob-display);
+  font-weight: 400;
+}
+
+#our-brands a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#our-brands img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+#our-brands nav {
+  margin: 0;
+  padding: 0;
+}
+
+#our-brands ::selection {
+  background: var(--ob-apricot);
+  color: var(--ob-paper);
+}
+
+#our-brands .ob-wrap {
+  width: 100%;
+  max-width: var(--ob-max);
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--ob-pad);
+  padding-left: var(--ob-pad);
+}
+
+/* Top line -------------------------------------------------- */
+#our-brands .ob-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ob-line);
+  color: var(--ob-muted);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+#our-brands .ob-top span:first-child {
+  color: var(--ob-ink);
+}
+
+/* Intro ----------------------------------------------------- */
+#our-brands .ob-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  align-items: end;
+  gap: clamp(34px, 5vw, 70px);
+  margin-top: clamp(48px, 6.5vw, 92px);
+}
+
+#our-brands .ob-title {
+  max-width: 10em;
+  font-size: clamp(62px, 8.4vw, 126px);
+  font-variation-settings: "opsz" 120, "SOFT" 45, "WONK" 1;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+}
+
+#our-brands .ob-title__dot {
+  color: var(--ob-copper);
+}
+
+#our-brands .ob-intro__aside {
+  padding-bottom: 0.4vw;
+}
+
+#our-brands .ob-lede {
+  color: var(--ob-ink);
+  font-family: var(--ob-display);
+  font-size: clamp(21px, 2.25vw, 30px);
+  font-variation-settings: "opsz" 30, "SOFT" 40, "WONK" 1;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+}
+
+#our-brands .ob-note {
+  max-width: 30em;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ob-line);
+  color: var(--ob-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+/* Cards ----------------------------------------------------- */
+#our-brands .ob-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+  margin-top: clamp(42px, 5.2vw, 70px);
+}
+
+#our-brands .ob-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(480px, 43vw, 620px);
+  padding: clamp(24px, 3vw, 40px);
+  overflow: hidden;
+  border: 1px solid var(--ob-line);
+  text-decoration: none;
+  transition:
+    background 0.5s var(--ob-ease),
+    border-color 0.5s var(--ob-ease),
+    transform 0.5s var(--ob-ease);
+}
+
+#our-brands .ob-card--kinu {
+  --ob-focus: var(--ob-copper);
+  border-color: rgba(27, 28, 23, 0.15);
+  background: var(--ob-kinu-bg);
+  color: var(--ob-ink);
+}
+
+#our-brands .ob-card--oki {
+  --ob-focus: var(--ob-apricot-light);
+  border-color: rgba(247, 242, 230, 0.16);
+  background: var(--ob-deep);
+  color: var(--ob-cream);
+}
+
+#our-brands .ob-card--kinu::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -110px;
+  z-index: -1;
+  width: min(36vw, 430px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(88, 102, 79, 0.24);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#our-brands .ob-card--kinu::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: -90px;
+  z-index: -1;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(88, 102, 79, 0.13), transparent 68%);
+  pointer-events: none;
+}
+
+#our-brands .ob-card--oki::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(223, 107, 43, 0.2), transparent 38%),
+    radial-gradient(circle at 8% 92%, rgba(47, 125, 79, 0.35), transparent 48%);
+  pointer-events: none;
+}
+
+#our-brands .ob-card--oki::after {
+  content: "";
+  position: absolute;
+  right: -150px;
+  bottom: -160px;
+  z-index: -1;
+  width: min(38vw, 460px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(247, 242, 230, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#our-brands .ob-card:hover {
+  transform: translateY(-3px);
+}
+
+#our-brands .ob-card--kinu:hover {
+  border-color: rgba(27, 28, 23, 0.28);
+  background: #ece7da;
+}
+
+#our-brands .ob-card--oki:hover {
+  border-color: rgba(247, 242, 230, 0.28);
+  background: #1b2c21;
+}
+
+#our-brands .ob-card:focus-visible {
+  outline: 2px solid var(--ob-focus);
+  outline-offset: -8px;
+}
+
+#our-brands .ob-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--ob-muted);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+#our-brands .ob-card--oki .ob-card__top {
+  color: rgba(247, 242, 230, 0.55);
+}
+
+#our-brands .ob-card__logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(34px, 4.6vw, 58px);
+  position: relative;
+  z-index: 1;
+}
+
+#our-brands .ob-seal {
+  width: clamp(52px, 4.5vw, 64px);
+  flex: none;
+  transition: transform 0.6s var(--ob-ease);
+}
+
+#our-brands .ob-kinu-word {
+  padding-left: 0.05em;
+  font-family: var(--ob-display);
+  font-size: clamp(22px, 2vw, 27px);
+  font-variation-settings: "opsz" 20, "SOFT" 20, "WONK" 0;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.24em;
+}
+
+#our-brands .ob-oki-logo {
+  width: auto;
+  height: clamp(82px, 7.6vw, 108px);
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+  transition: transform 0.6s var(--ob-ease);
+}
+
+#our-brands .ob-card:hover .ob-seal,
+#our-brands .ob-card:hover .ob-oki-logo {
+  transform: scale(1.035);
+}
+
+#our-brands .ob-card__body {
+  margin-top: auto;
+  padding-top: clamp(38px, 5vw, 66px);
+  position: relative;
+  z-index: 1;
+}
+
+#our-brands .ob-card__body h2 {
+  font-size: clamp(34px, 3.7vw, 50px);
+  font-variation-settings: "opsz" 60, "SOFT" 40, "WONK" 1;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+}
+
+#our-brands .ob-card--kinu .ob-card__body h2 em {
+  color: var(--ob-copper);
+  font-style: italic;
+  font-variation-settings: "opsz" 60, "SOFT" 95, "WONK" 1;
+}
+
+#our-brands .ob-card--oki .ob-card__body h2 em {
+  color: var(--ob-apricot-light);
+  font-style: italic;
+  font-variation-settings: "opsz" 60, "SOFT" 95, "WONK" 1;
+}
+
+#our-brands .ob-card__body p {
+  max-width: 31em;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#our-brands .ob-card--kinu .ob-card__body p {
+  color: var(--ob-soft);
+}
+
+#our-brands .ob-card--oki .ob-card__body p {
+  color: rgba(247, 242, 230, 0.67);
+}
+
+#our-brands .ob-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(24px, 3vw, 34px);
+  padding-top: 14px;
+  border-top: 1px solid var(--ob-line);
+  position: relative;
+  z-index: 1;
+}
+
+#our-brands .ob-card--oki .ob-card__foot {
+  border-top-color: rgba(247, 242, 230, 0.18);
+}
+
+#our-brands .ob-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+#our-brands .ob-card--kinu .ob-cta {
+  color: var(--ob-copper);
+}
+
+#our-brands .ob-card--oki .ob-cta {
+  color: var(--ob-yuzu);
+}
+
+#our-brands .ob-cta i {
+  font-style: normal;
+  transition: transform 0.35s var(--ob-ease);
+}
+
+#our-brands .ob-card:hover .ob-cta i {
+  transform: translate(3px, -3px);
+}
+
+#our-brands .ob-card__meta {
+  color: var(--ob-muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+
+#our-brands .ob-card--oki .ob-card__meta {
+  color: rgba(247, 242, 230, 0.48);
+}
+
+/* Footer ---------------------------------------------------- */
+#our-brands .ob-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(38px, 5vw, 64px);
+  padding-top: 16px;
+  border-top: 1px solid var(--ob-line);
+  color: var(--ob-muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+#our-brands .ob-foot nav {
+  display: flex;
+  gap: 20px;
+}
+
+#our-brands .ob-foot a {
+  position: relative;
+  padding-bottom: 2px;
+  color: var(--ob-ink);
+}
+
+#our-brands .ob-foot a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ob-ease);
+}
+
+#our-brands .ob-foot a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Responsive ------------------------------------------------ */
+@media (max-width: 980px) {
+  #our-brands .ob-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  #our-brands .ob-title {
+    max-width: none;
+    font-size: clamp(58px, 11vw, 92px);
+  }
+
+  #our-brands .ob-intro__aside {
+    max-width: 560px;
+  }
+
+  #our-brands .ob-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #our-brands .ob-card {
+    min-height: 520px;
+  }
+
+  #our-brands .ob-card__body h2 {
+    font-size: clamp(36px, 6vw, 50px);
+  }
+}
+
+@media (max-width: 600px) {
+  #our-brands .ob-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 16px;
+    padding-bottom: 14px;
+    font-size: 8px;
+  }
+
+  #our-brands .ob-title {
+    font-size: clamp(54px, 14vw, 72px);
+  }
+
+  #our-brands .ob-intro {
+    margin-top: 44px;
+  }
+
+  #our-brands .ob-lede {
+    font-size: 21px;
+  }
+
+  #our-brands .ob-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 12px;
+  }
+
+  #our-brands .ob-card {
+    min-height: 460px;
+    padding: 24px;
+  }
+
+  #our-brands .ob-card__top {
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+  }
+
+  #our-brands .ob-card__logo {
+    margin-top: 34px;
+    gap: 11px;
+  }
+
+  #our-brands .ob-seal {
+    width: 48px;
+  }
+
+  #our-brands .ob-kinu-word {
+    font-size: 20px;
+  }
+
+  #our-brands .ob-oki-logo {
+    height: 84px;
+  }
+
+  #our-brands .ob-card__body {
+    padding-top: 42px;
+  }
+
+  #our-brands .ob-card__body h2 {
+    font-size: clamp(34px, 9.5vw, 42px);
+  }
+
+  #our-brands .ob-card__body p {
+    font-size: 12.5px;
+  }
+
+  #our-brands .ob-card__foot {
+    margin-top: 24px;
+  }
+
+  #our-brands .ob-card__meta {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+
+  #our-brands .ob-cta {
+    font-size: 9px;
+    letter-spacing: 0.11em;
+  }
+
+  #our-brands .ob-foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #our-brands .ob-card,
+  #our-brands .ob-seal,
+  #our-brands .ob-oki-logo,
+  #our-brands .ob-cta i,
+  #our-brands .ob-foot a::after {
+    transition: none;
+  }
+}
+
+</style>
+
+<div id="our-brands">
+  <div class="ob-wrap">
+
+    <div class="ob-top">
+      <span>TOBOMOMO FOOD STORE</span>
+      <span>OUR BRANDS / JAPANESE SWEETS</span>
+    </div>
+
+    <section class="ob-intro" aria-labelledby="ob-title">
+      <h1 class="ob-title" id="ob-title">Our brands<span class="ob-title__dot">.</span></h1>
+      <div class="ob-intro__aside">
+        <p class="ob-lede">Two Japanese sweet houses, each with its own way with sugar.</p>
+        <p class="ob-note">KINU works with silken tofu and matcha. OkiOki works with crystal candy and can cake.</p>
+      </div>
+    </section>
+
+    <section class="ob-cards" aria-label="Tobomomo brands">
+      <a class="ob-card ob-card--kinu" href="https://tobomomo.com.au/en/kinu-product" aria-label="Explore KINU — silken tofu gelato and Japanese matcha">
+        <div class="ob-card__top">
+          <span>01 / KINU</span>
+          <span>PLANT-BASED · JAPAN</span>
+        </div>
+
+        <div class="ob-card__logo">
+          <img class="ob-seal" src="data:image/png;base64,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" alt="" width="256" height="256">
+          <span class="ob-kinu-word">KINU</span>
+        </div>
+
+        <div class="ob-card__body">
+          <h2 id="ob-kinu-title">Silken tofu<br><em>gelato &amp; matcha.</em></h2>
+          <p>Eight gelato flavours built on silken tofu, plus a premium Japanese matcha.</p>
+        </div>
+
+        <div class="ob-card__foot">
+          <span class="ob-cta">Explore KINU <i aria-hidden="true">↗</i></span>
+          <span class="ob-card__meta">GELATO · MATCHA</span>
+        </div>
+      </a>
+
+      <a class="ob-card ob-card--oki" href="https://tobomomo.com.au/en/okioki-product" aria-label="Explore OkiOki — crystal candy and can cake">
+        <div class="ob-card__top">
+          <span>02 / OKIOKI</span>
+          <span>CRYSTAL CANDY · CAN CAKE</span>
+        </div>
+
+        <div class="ob-card__logo">
+          <img class="ob-oki-logo" src="https://tobomomo.com.au/webimage/okioki.png" alt="" width="642" height="848" decoding="async">
+        </div>
+
+        <div class="ob-card__body">
+          <h2 id="ob-oki-title">Crystal candy,<br><em>caught in light.</em></h2>
+          <p>Agar-set kohakutou in broken shards, and layered can cake eaten cold.</p>
+        </div>
+
+        <div class="ob-card__foot">
+          <span class="ob-cta">Explore OkiOki <i aria-hidden="true">↗</i></span>
+          <span class="ob-card__meta">KOHAKUTOU · CAN CAKE</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="ob-foot">
+      <span>TOBOMOMO FOOD STORE / OUR BRANDS</span>
+      <nav aria-label="Brand links">
+        <a href="https://tobomomo.com.au/en/kinu-product">KINU</a>
+        <a href="https://tobomomo.com.au/en/okioki-product">OKIOKI</a>
+      </nav>
+      <span>JAPANESE SWEETS · 2026</span>
+    </div>
+
+  </div>
+</div>
