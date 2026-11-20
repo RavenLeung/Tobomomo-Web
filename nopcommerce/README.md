@@ -47,6 +47,7 @@
 | `dist/kinu-standalone.html` | 完整 HTML 文档。用于本地预览、直接上传到 `wwwroot`、或 iframe 引用。 |
 | `preview-desktop.jpg` / `preview-mobile.jpg` | Hero 丝绸背景预览 |
 | `preview-live-fixed.jpg` / `preview-live-fixed-mobile.jpg` | 在 tobomomo 线上主题应用修复后的效果 |
+| `preview-next.jpg` | 修复后的 03 / Next Chapter 段落 |
 | `topic.html` / `topic.css` / `build.py` | 可编辑源文件；修改后运行 `python3 build.py` 重新生成。 |
 | `assets/` | 本地源图片（seal 等）；页面图片使用 Webimage URL，字体使用 Google Fonts。 |
 
@@ -114,6 +115,14 @@ tobomomo 还会把 topic 包在 `#ph-topic.tobomomo-topic-panel` 里，限制 `m
 ```
 
 里面，`</section>` 有正确的对应标签，`#kinu-name` 锚点也终于有目标了。
+
+如果线上 **Next chapter** 仍然贴着左边、没有 `COMING SLOWLY` 圆环，说明 topic 里还残留旧的闭合标签，`#kinu-topic` 仍然提前关闭。请在 Source code 里**全选删除，再粘贴整个文件**，不要只替换中间内容。保存后可以用 DevTools 检查：
+
+```js
+document.querySelector('.kn-next').closest('#kinu-topic')
+```
+
+返回的不是 `null`，才说明这一段已经回到 KINU 容器里。
 
 ### 注意：编辑器过滤
 
