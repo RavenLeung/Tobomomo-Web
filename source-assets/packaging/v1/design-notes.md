@@ -1,6 +1,6 @@
 # KINU 抹茶罐包装概念
 
-基于目录中的三色样品罐与 KINU_black_logo.png，使用内置 image_gen 工具生成三张商业影棚风格概念图。
+基于目录中的三色样品罐与 source-assets/brand/KINU_black_logo.png，使用内置 image_gen 工具生成三张商业影棚风格概念图。
 
 - 01-ivory-matcha.png：白罐、黑色品牌标识、抹茶绿底部腰封；建议作为主推方向。
 - 02-black-studio.png：黑罐、米白色标识、细绿线；深色影棚与侧面轮廓光。

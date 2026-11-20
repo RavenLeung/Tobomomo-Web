@@ -2,7 +2,7 @@
 
 ## Do not read generated single-file builds
 
-`nopcommerce/dist/kinu-nopcommerce-topic.html` and `nopcommerce/dist/kinu-standalone.html` are build artifacts. They contain the fonts as base64 data URIs, and the HTML/CSS is generated. Images now load from Webimage URLs. Opening them or showing a full `git diff` provides no useful source information.
+`nopcommerce/dist/kinu-nopcommerce-topic.html` and `nopcommerce/dist/kinu-standalone.html` are build artifacts. They are generated from `topic.html` / `topic.css` / `build.py`; images load from Webimage URLs and fonts load from Google Fonts. Opening them or showing a full `git diff` provides no useful source information.
 
 Rules:
 
@@ -28,8 +28,9 @@ The editable source is small:
 
 - `nopcommerce/topic.html` — markup and copy
 - `nopcommerce/topic.css` — layout and styles
-- `nopcommerce/build.py` — inlines assets into the two output files
-- `nopcommerce/assets/` — source images and fonts
+- `nopcommerce/build.py` — assembles the two output files (external images and Google Fonts)
+- `nopcommerce/assets/` — local fallback images
+- `source-assets/` — master source images, packaging concepts and references
 
 After editing:
 
