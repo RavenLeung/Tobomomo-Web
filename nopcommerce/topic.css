@@ -21,6 +21,20 @@
   padding: 0;
 }
 
+/* tobomomo wraps every topic in a centred 1200px card with centred text.
+   Remove that wrapper so KINU can use the full viewport. */
+#ph-topic.tobomomo-topic-panel {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
 #kinu-topic {
   --kn-paper: #f2eee5;
   --kn-paper-warm: #eee8dd;
@@ -44,6 +58,7 @@
   container-type: inline-size;
   background: var(--kn-paper);
   color: var(--kn-ink);
+  text-align: left;
   font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
   font-size: 15px;
   font-weight: 300;

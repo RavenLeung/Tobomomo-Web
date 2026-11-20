@@ -43,9 +43,10 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `dist/kinu-nopcommerce-topic.html` | **主文件**。直接粘贴到 topic 的 HTML/源码模式。从 `<style>` 到最后一个 `</div>` 全部复制。 |
+| `dist/kinu-nopcommerce-topic.html` | **主文件**。直接粘贴到 topic 的 HTML/源码模式。从 `<style>` 到最后的 `</script>` 全部复制。 |
 | `dist/kinu-standalone.html` | 完整 HTML 文档。用于本地预览、直接上传到 `wwwroot`、或 iframe 引用。 |
 | `preview-desktop.jpg` / `preview-mobile.jpg` | Hero 丝绸背景预览 |
+| `preview-live-fixed.jpg` / `preview-live-fixed-mobile.jpg` | 在 tobomomo 线上主题应用修复后的效果 |
 | `topic.html` / `topic.css` / `build.py` | 可编辑源文件；修改后运行 `python3 build.py` 重新生成。 |
 | `assets/` | 本地源图片（seal 等）；页面图片使用 Webimage URL，字体使用 Google Fonts。 |
 
@@ -77,6 +78,42 @@ JA2 的主题里有：
 ```
 
 这样背景和 section 会铺满视口，内部 `.kn-inner` 仍限制在 1320px 左右，阅读宽度不会失控。页面顶部的重复 `kinu` 标题条也一起隐藏了；如果以后想保留它，删掉 `.page-title` 那条即可。
+
+### 线上 tobomomo 主题
+
+tobomomo 还会把 topic 包在 `#ph-topic.tobomomo-topic-panel` 里，限制 `max-width:1200px`、白色背景、居中文字和 40px 外边距。只改 `.page-body` 不够，所以 topic 片段也加了：
+
+```css
+#ph-topic.tobomomo-topic-panel {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+#kinu-topic {
+  text-align: left;
+}
+```
+
+这样 KINU 才能全宽、左对齐，深色 tea 区也真正通栏。
+
+### Prologue 的结构
+
+原来的 Prologue 只有一个 `<div class="kn-inner">`，结尾却有一个孤立的 `</section>`。在独立页里浏览器会忽略它，但在 nopCommerce 主题有父 `<section>` 的情况下，这个多余的结束标签会把 `#kinu-topic` 提前关闭，导致 **Next chapter 和 Closing 掉到容器外面**，页脚印章恢复成 256px 原图并和文字重叠。
+
+现在 Prologue 包在：
+
+```html
+<section class="kn-manifesto" id="kinu-name" aria-labelledby="kinu-name-title">
+```
+
+里面，`</section>` 有正确的对应标签，`#kinu-name` 锚点也终于有目标了。
 
 ### 注意：编辑器过滤
 
@@ -132,11 +169,11 @@ nopCommerce 4.x 后台的富文本编辑器是 Summernote。它的 code view 默
   src="/kinu-brand.html"
   title="KINU — brand and product story"
   loading="lazy"
-  style="display:block;width:100%;height:6500px;border:0;"
+  style="display:block;width:100%;height:6600px;border:0;"
 ></iframe>
 ```
 
-桌面内容约 5600px，手机约 6000px；6500px 会留一点底部空白，但不会截断。更好的做法是让 topic 页面只放一个入口链接，避免 iframe 高度问题。
+桌面内容约 6200px，手机约 6400px；6600px 会留一点底部空白，但不会截断。更好的做法是让 topic 页面只放一个入口链接，避免 iframe 高度问题。
 
 ## 文案语气 / Voice
 
