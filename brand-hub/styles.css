@@ -267,9 +267,28 @@ body {
   background: #1b2c21;
 }
 
-#our-brands .ob-card:focus-visible {
+#our-brands .ob-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+}
+
+#our-brands .ob-card__link:focus-visible {
   outline: 2px solid var(--ob-focus);
   outline-offset: -8px;
+}
+
+#our-brands .ob-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 #our-brands .ob-card__top {
