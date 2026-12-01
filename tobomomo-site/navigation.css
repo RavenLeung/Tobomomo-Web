@@ -48,3 +48,9 @@
 
 /* Slightly smaller header labels. */
 .tm-header nav a,.tm-header .button,.tm-header button,.tm-header .tm-brand-toggle{font-size:18px}
+
+/* The brand label navigates; the adjacent chevron controls the dropdown. */
+.tm-header .tm-brand-toggle{width:30px;height:30px;flex-shrink:0}
+.tm-header .tm-brand-toggle[aria-expanded=true]{transform:rotate(180deg)}
+@media(max-width:900px){.tm-header .tm-brand-toggle{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.tm-header .tm-brand-toggle{transition:none}}

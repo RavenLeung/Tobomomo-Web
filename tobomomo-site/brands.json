@@ -4,14 +4,16 @@
     "path": "kinu",
     "image": "http://tobomomo.com.au/images/thumbs/0020481_tobomomo_slider_2_kinu.png",
     "description": "Silken tofu gelato & Japanese matcha.",
-    "tone": "kinu"
+    "tone": "kinu",
+    "logo": "kinu-seal.png"
   },
   {
     "name": "OkiOki",
     "path": "okioki",
     "image": "candy.jpg",
     "description": "Crystal candy & layered can cake.",
-    "tone": "oki"
+    "tone": "oki",
+    "logo": "okioki-logo.png"
   },
   {
     "name": "Ginmeshi",
@@ -30,9 +32,10 @@
         "food",
         "Our Food",
         "A little variety. A satisfying meal.",
-        "Bento \u2014 Japanese meal boxes. | Obanzai \u2014 Japanese-style side dishes. | Onigiri \u2014 rice balls. | Donburi \u2014 rice bowls."
+        "Bento — Japanese meal boxes. | Obanzai — Japanese-style side dishes. | Onigiri — rice balls. | Donburi — rice bowls."
       ]
-    ]
+    ],
+    "logo": "gimmeshi.png"
   },
   {
     "name": "Sunspire",
@@ -57,9 +60,10 @@
         "moments",
         "Everyday Moments",
         "Make room for a fruit break.",
-        "At your desk, between plans or out and about \u2014 a convenient option for your everyday routine."
+        "At your desk, between plans or out and about — a convenient option for your everyday routine."
       ]
-    ]
+    ],
+    "logo": "sunspire.png"
   },
   {
     "name": "Frutt Lab",
@@ -80,6 +84,7 @@
         "Take a fruit break.",
         "Explore Frutt Lab at Tobomomo and ask in store about the juice selection."
       ]
-    ]
+    ],
+    "logo": "fruttlab.png"
   }
 ]
