@@ -34,3 +34,17 @@
 .tm-layout .tm-chapters-toggle:hover{background:#eae7db;box-shadow:0 3px 10px rgb(40 61 48 / 10%)}
 }
 @media(prefers-reduced-motion:reduce){.tm-layout .tm-chapters-toggle{transition:none}}
+
+/* Text-only brand dropdown control. */
+.tm-header .tm-brand-toggle{font-size:20px;width:auto;height:auto;text-align:left;white-space:nowrap}
+.tm-header .tm-brand-toggle[aria-expanded=true]{transform:none}
+.tm-header .tm-brand-toggle:hover{color:#8a5840}
+
+/* Compact shared header. */
+.tm-header{padding:12px 5%;gap:20px}
+.tm-header .logo img{width:155px;height:50px}
+.tm-header .button{padding:9px 18px}
+@media(max-width:600px){.tm-header{padding:10px 6%}.tm-header .logo img{width:130px;height:42px}.tm-header #menu{padding:6px 12px}}
+
+/* Slightly smaller header labels. */
+.tm-header nav a,.tm-header .button,.tm-header button,.tm-header .tm-brand-toggle{font-size:18px}
