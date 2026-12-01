@@ -22,3 +22,7 @@ python3 -m http.server 4173 --directory tobomomo-site/dist
 Shared navigation: edit header.html, navigation.css and navigation.js in tobomomo-site. Integrated brand pages are assembled from brand sources by build.py; standalone Topic output remains independent. Desktop chapter sidebar switches to a collapsible directory below 1100px.
 
 New brand content and navigation are maintained in brands.json and rendered by build_brands.py. New pages use new-brand.css. Logos: gimmeshi.png (Ginmeshi), sunspire.png, fruttlab.png; supplied by owner. No product photographs supplied for the new brands.
+
+## Direct file preview
+
+After building, double-click `dist/index.html`. Keep the entire dist folder together so CSS, scripts and brand pages remain available. External images and Google Fonts still require internet. Both file preview and localhost use the same build.

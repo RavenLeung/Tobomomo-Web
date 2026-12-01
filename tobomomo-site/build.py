@@ -53,6 +53,18 @@ def main():
     shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
     from build_brands import generate
     generate(ROOT, DIST)
+    # Explicit document links support both file:// preview and HTTP hosting.
+    from urllib.parse import urlsplit
+    import re
+    def document_link(match):
+        href = match.group(1)
+        parts = urlsplit(href)
+        if not parts.scheme and not parts.netloc and parts.path.endswith("/"):
+            href = parts.path + "index.html" + ("?" + parts.query if parts.query else "") + ("#" + parts.fragment if parts.fragment else "")
+        return 'href="' + href + '"'
+    for document in DIST.rglob("*.html"):
+        content = document.read_text()
+        document.write_text(re.sub(r'href="([^"]*)"', document_link, content))
     print("Tobomomo ready: tobomomo-site/dist/")
 
 if __name__ == "__main__":
