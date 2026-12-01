@@ -23,3 +23,6 @@ Thumbs.db
 
 # Local release archives
 release/
+
+# Assembled Tobomomo website
+tobomomo-site/dist/

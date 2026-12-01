@@ -1,0 +1,21 @@
+/* Integrated KINU layout; independent Topic styling remains unchanged. */
+body.tm-kinu{margin:0;background:#f2eee5}
+.tm-kinu .tm-layout{background:#f6f1e7}
+.tm-kinu .tm-chapters{min-height:calc(100dvh - var(--tm-header-height,113px));padding-top:36px}
+.tm-kinu .tm-chapters strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:500;letter-spacing:.16em;margin:0 8px 24px}
+.tm-kinu .tm-chapters a{border-radius:3px;transition:background-color .2s,color .2s}
+.tm-kinu .tm-chapters a:hover{background:#e6e7da}
+.tm-kinu .tm-chapters a[aria-current]{background:#344b39;color:#fff9ed}
+.tm-kinu #kinu-topic{--kn-pad:clamp(22px,3.5vw,52px)}
+.tm-kinu #kinu-topic .kn-hero{padding-top:56px}
+.tm-kinu #kinu-topic .kn-hero__title{font-size:clamp(48px,6.6cqw,92px);line-height:1.08}
+.tm-kinu #kinu-topic .kn-hero__lead{font-size:16px;line-height:1.85;max-width:38em}
+.tm-kinu #kinu-topic .kn-eyebrow{font-size:12px;letter-spacing:.14em}
+.tm-kinu #kinu-topic a:focus-visible{outline:2px solid #b78865;outline-offset:6px}
+.tm-kinu #kinu-topic .kn-hero__badge,.tm-kinu #kinu-topic .kn-hero__vertical{font-size:11px}
+.tm-kinu #kinu-topic .kn-footer a{font-size:13px}
+@media(max-width:1099px){.tm-kinu .tm-chapters{min-height:0;padding:12px 6%}.tm-kinu .tm-chapters strong{font-size:20px;margin:0}.tm-kinu #kinu-topic .kn-hero{padding-top:36px}}
+@media(max-width:600px){.tm-kinu #kinu-topic .kn-hero__title{font-size:clamp(44px,12cqw,64px)}.tm-kinu #kinu-topic .kn-hero__lead{font-size:16px}.tm-kinu #kinu-topic .kn-hero__eyebrow{font-size:10px;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.tm-kinu .tm-chapters a{transition:none}}
+
+.tm-kinu #kinu-topic h1.kn-hero__title{margin:0;padding:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;color:inherit}

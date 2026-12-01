@@ -1,0 +1,36 @@
+.tm-header{position:sticky!important;top:0;z-index:100;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 5%;background:#f6f1e7;color:#272c23;border-bottom:1px solid #d6d0c3;font:16px/1.7 "DM Sans",Arial,sans-serif}.tm-header a{color:inherit;text-decoration:none}.tm-header .logo img{display:block;width:180px;height:64px;object-fit:contain}.tm-header nav{display:flex;gap:40px}.tm-header nav a,.tm-header .button,.tm-header button{font:500 20px/1.5 "DM Sans",Arial,sans-serif}.tm-header .button{background:#344b39;color:#fff9ed;padding:12px 21px;border-radius:3px}.tm-header #menu{display:none}.tm-header nav a{transition:transform .2s,color .2s}.tm-header a:focus-visible,.tm-chapters a:focus-visible{outline:3px solid #8a5840;outline-offset:4px}@media(hover:hover){.tm-header nav a:hover{color:#8a5840;transform:translateY(-2px);text-decoration:underline;text-underline-offset:6px}.tm-header .button:hover{background:#45634b}}.tm-layout{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:start}.tm-content{min-width:0}.tm-chapters{position:sticky;top:var(--tm-header-height,113px);padding:28px 20px;background:#f6f1e7;color:#272c23;font:16px/1.7 "DM Sans",Arial,sans-serif;border-right:1px solid #d6d0c3;max-height:calc(100dvh - var(--tm-header-height,113px));overflow:auto}.tm-chapters strong{display:block;margin-bottom:20px}.tm-chapters nav{display:flex;flex-direction:column;gap:12px}.tm-chapters a{padding:8px;color:inherit;text-decoration:none}.tm-chapters a[aria-current]{background:#344b39;color:#fff9ed}.tm-chapters-toggle{display:none}.tm-content [id]{scroll-margin-top:calc(var(--tm-header-height,113px) + 24px)}@media(max-width:1099px){.tm-layout{display:block}.tm-chapters{z-index:90;border-right:0;border-bottom:1px solid #d6d0c3;padding:12px 6%}.tm-chapters strong{display:inline;margin:0}.tm-chapters-toggle{display:block;float:right;font:inherit;background:transparent;border:1px solid #a6aa9e}.tm-chapters nav{display:none;clear:both;padding-top:16px}.tm-chapters-toggle[aria-expanded=true]+nav{display:flex}.tm-content [id]{scroll-margin-top:calc(var(--tm-header-height,113px) + 80px)}.tm-header .button{display:none}}@media(max-width:900px){.tm-header #menu{display:block;border:1px solid #8a9181;background:none;padding:8px 14px;color:inherit}.tm-header #nav{display:none;position:absolute;top:100%;left:0;width:100%;box-sizing:border-box;background:#f6f1e7;padding:24px}.tm-header #nav.open{display:flex;flex-direction:column;gap:26px}}@media(max-width:600px){.tm-header{padding:18px 6%}.tm-header .logo img{width:145px;height:52px}}@media(prefers-reduced-motion:reduce){.tm-header nav a{transition:none;transform:none!important}}
+/* Brand dropdown, shared across the store and brand pages. */
+.tm-brand-menu{position:relative}.tm-brand-trigger{display:flex;align-items:center;gap:6px}.tm-header .tm-brand-toggle{display:inline-flex;align-items:center;justify-content:center;width:28px;height:30px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;transition:transform .2s}
+.tm-brand-toggle[aria-expanded=true]{transform:rotate(180deg)}
+.tm-header .tm-brand-links{position:absolute;top:100%;left:-18px;min-width:190px;padding:18px 10px 10px;background:#f6f1e7;border:1px solid #d6d0c3;border-radius:4px;box-shadow:0 12px 25px rgb(40 61 48 / 12%);z-index:110}
+.tm-brand-links[hidden]{display:none}.tm-header .tm-brand-links a{display:block;padding:10px 14px;font-size:18px;border-radius:3px}.tm-header .tm-brand-links a::after{display:none}.tm-header .tm-brand-links a:hover{background:#e6e7da;transform:none;text-decoration:none}.tm-brand-toggle:focus-visible{outline:3px solid #8a5840;outline-offset:3px}
+@media(max-width:900px){.tm-header .tm-brand-links{position:static;margin-top:8px;box-shadow:none;border:0;border-left:2px solid #c9ccbd;padding:2px 10px;min-width:0}.tm-brand-trigger{justify-content:space-between}.tm-header .tm-brand-toggle{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.tm-header .tm-brand-toggle{transition:none}}
+
+/* Desktop chapter rail expands over the page without shifting content. */
+@media(min-width:1100px){
+.tm-layout{grid-template-columns:60px minmax(0,1fr)}
+.tm-layout .tm-chapters{width:60px;box-sizing:border-box;min-height:calc(100dvh - var(--tm-header-height,113px));padding:20px 8px;z-index:95;overflow:hidden;transition:width .22s ease,box-shadow .22s ease}
+.tm-layout .tm-chapters strong{display:none}
+.tm-layout .tm-chapters-toggle{display:block;width:42px;height:42px;overflow:hidden;font-size:0;border:1px solid #bfc5b7;border-radius:4px;background:transparent;color:#344b39;cursor:pointer}
+.tm-layout .tm-chapters-toggle::before{content:'☰';font:22px/1 Arial,sans-serif}
+.tm-layout .tm-chapters nav{display:none;min-width:180px;margin-top:24px}
+.tm-layout .tm-chapters:has(.tm-chapters-toggle[aria-expanded=true]){width:220px;box-shadow:8px 0 24px rgb(40 61 48 / 12%);padding:20px 16px}
+.tm-layout .tm-chapters-toggle[aria-expanded=true]::before{content:'‹'}
+.tm-layout .tm-chapters-toggle[aria-expanded=true]+nav{display:flex}
+.tm-chapters-toggle:focus-visible{outline:3px solid #8a5840;outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){.tm-layout .tm-chapters{transition:none}}
+
+/* A discreet floating chapter button instead of a permanent desktop rail. */
+@media(min-width:1100px){
+.tm-layout{display:block;position:relative}
+.tm-layout .tm-chapters{position:fixed;top:calc(var(--tm-header-height,113px) + 24px);left:12px;width:44px;min-height:0;max-height:calc(100dvh - var(--tm-header-height,113px) - 48px);padding:0;border:0;background:transparent;box-shadow:none;overflow:visible;transition:none}
+.tm-layout .tm-chapters-toggle{width:40px;height:40px;border:1px solid rgb(133 92 68 / 25%);border-radius:50%;background:#f6f1e7;color:#655a49;box-shadow:0 2px 8px rgb(40 61 48 / 6%);transition:background-color .2s,box-shadow .2s}
+.tm-layout .tm-chapters-toggle::before{font-size:18px}
+.tm-layout .tm-chapters:has(.tm-chapters-toggle[aria-expanded=true]){width:210px;padding:14px;background:#f6f1e7;border:1px solid #d6d0c3;border-radius:12px;box-shadow:0 8px 24px rgb(40 61 48 / 12%);overflow:auto}
+.tm-layout .tm-chapters nav{min-width:0;margin-top:12px;gap:5px}
+.tm-layout .tm-chapters a{font-size:15px;padding:9px 12px;border-radius:6px}
+.tm-layout .tm-chapters-toggle:hover{background:#eae7db;box-shadow:0 3px 10px rgb(40 61 48 / 10%)}
+}
+@media(prefers-reduced-motion:reduce){.tm-layout .tm-chapters-toggle{transition:none}}

@@ -5,7 +5,7 @@
 ## 预览
 
 ```bash
-cd kinu-site
+cd brands/kinu/legacy-site
 python3 -m http.server 4173
 ```
 
