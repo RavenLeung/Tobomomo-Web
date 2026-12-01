@@ -30,3 +30,5 @@ header .button:hover{background:#45634b;transform:translateY(-2px);box-shadow:0 
 header #menu:hover{background:#e8e7dc}
 }
 @media(prefers-reduced-motion:reduce){header nav a,header nav a::after,header .button,header #menu{transition:none}header nav a:hover,header .button:hover{transform:none}}
+
+.brand-grid .brand-logo-card>img{object-fit:contain;padding:36px;background:#fff}.brand.ginmeshi{background:#eee3d8}.brand.sunspire{background:#f1e4c5}.brand.frutt{background:#efdae2}

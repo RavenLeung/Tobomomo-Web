@@ -46,11 +46,13 @@ def main():
             page = page[:title_end] + '</h1>' + page[title_end + 5:]
         (target / "index.html").write_text(page)
     DIST.mkdir(exist_ok=True)
-    for name in ("index.html", "styles.css", "script.js", "navigation.css", "navigation.js", "kinu.css", "intro.js", "intro.css"):
+    for name in ("index.html", "styles.css", "script.js", "navigation.css", "navigation.js", "kinu.css", "intro.js", "intro.css", "new-brand.css"):
         shutil.copyfile(ROOT / name, DIST / name)
     index = (ROOT / "index.html").read_text().replace('<!-- TOBOMOMO_HEADER -->', (ROOT / "header.html").read_text()).replace('</head>', '<link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="intro.css"></head>')
     (DIST / "index.html").write_text(index)
     shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
+    from build_brands import generate
+    generate(ROOT, DIST)
     print("Tobomomo ready: tobomomo-site/dist/")
 
 if __name__ == "__main__":

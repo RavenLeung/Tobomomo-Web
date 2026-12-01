@@ -20,3 +20,5 @@ python3 -m http.server 4173 --directory tobomomo-site/dist
 图片和字体沿用现有来源，品牌页仍依赖外部 Webimage 图片和 Google Fonts。当前是本地开发基础，未发布。
 
 Shared navigation: edit header.html, navigation.css and navigation.js in tobomomo-site. Integrated brand pages are assembled from brand sources by build.py; standalone Topic output remains independent. Desktop chapter sidebar switches to a collapsible directory below 1100px.
+
+New brand content and navigation are maintained in brands.json and rendered by build_brands.py. New pages use new-brand.css. Logos: gimmeshi.png (Ginmeshi), sunspire.png, fruttlab.png; supplied by owner. No product photographs supplied for the new brands.

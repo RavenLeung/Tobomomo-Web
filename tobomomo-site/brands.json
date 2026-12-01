@@ -1,0 +1,85 @@
+[
+  {
+    "name": "KINU",
+    "path": "kinu",
+    "image": "http://tobomomo.com.au/images/thumbs/0020481_tobomomo_slider_2_kinu.png",
+    "description": "Silken tofu gelato & Japanese matcha.",
+    "tone": "kinu"
+  },
+  {
+    "name": "OkiOki",
+    "path": "okioki",
+    "image": "candy.jpg",
+    "description": "Crystal candy & layered can cake.",
+    "tone": "oki"
+  },
+  {
+    "name": "Ginmeshi",
+    "path": "ginmeshi",
+    "image": "gimmeshi.png",
+    "description": "Freshly made Japanese takeaway. Restaurant quality, every day.",
+    "tone": "ginmeshi",
+    "sections": [
+      [
+        "story",
+        "Story",
+        "Japanese food for your everyday.",
+        "Made fresh daily, Ginmeshi brings restaurant-quality Japanese meals to your takeaway routine."
+      ],
+      [
+        "food",
+        "Our Food",
+        "A little variety. A satisfying meal.",
+        "Bento \u2014 Japanese meal boxes. | Obanzai \u2014 Japanese-style side dishes. | Onigiri \u2014 rice balls. | Donburi \u2014 rice bowls."
+      ]
+    ]
+  },
+  {
+    "name": "Sunspire",
+    "path": "sunspire",
+    "image": "sunspire.png",
+    "description": "Locally produced Australian freeze-dried fruit for life on the go.",
+    "tone": "sunspire",
+    "sections": [
+      [
+        "story",
+        "Story",
+        "A brighter everyday.",
+        "Sunspire produces freeze-dried fruit locally in Australia, with a focus on convenient choices for a health-conscious lifestyle."
+      ],
+      [
+        "fruit",
+        "Freeze-dried Fruit",
+        "Fruit, ready for your day.",
+        "Discover freeze-dried fruit in an easy-to-enjoy snack format."
+      ],
+      [
+        "moments",
+        "Everyday Moments",
+        "Make room for a fruit break.",
+        "At your desk, between plans or out and about \u2014 a convenient option for your everyday routine."
+      ]
+    ]
+  },
+  {
+    "name": "Frutt Lab",
+    "path": "frutt-lab",
+    "image": "fruttlab.png",
+    "description": "A world of fruit, in a glass.",
+    "tone": "frutt",
+    "sections": [
+      [
+        "story",
+        "Story",
+        "Meet Frutt Lab.",
+        "The juice brand in the Tobomomo family."
+      ],
+      [
+        "juice",
+        "Juice",
+        "Take a fruit break.",
+        "Explore Frutt Lab at Tobomomo and ask in store about the juice selection."
+      ]
+    ]
+  }
+]
