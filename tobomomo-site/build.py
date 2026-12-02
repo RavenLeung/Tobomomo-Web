@@ -46,7 +46,7 @@ def main():
             page = page[:title_end] + '</h1>' + page[title_end + 5:]
         (target / "index.html").write_text(page, encoding="utf-8")
     DIST.mkdir(exist_ok=True)
-    for name in ("index.html", "styles.css", "script.js", "navigation.css", "navigation.js", "kinu.css", "intro.js", "intro.css", "new-brand.css"):
+    for name in ("index.html", "styles.css", "script.js", "navigation.css", "navigation.js", "kinu.css", "intro.js", "intro.css", "new-brand.css", "social.css"):
         shutil.copyfile(ROOT / name, DIST / name)
     index = (ROOT / "index.html").read_text(encoding="utf-8").replace('<!-- TOBOMOMO_HEADER -->', (ROOT / "header.html").read_text(encoding="utf-8")).replace('</head>', '<link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="intro.css"></head>')
     (DIST / "index.html").write_text(index, encoding="utf-8")
@@ -64,6 +64,9 @@ def main():
         return 'href="' + href + '"'
     for document in DIST.rglob("*.html"):
         content = document.read_text(encoding="utf-8")
+        prefix = "" if document.parent == DIST else "../../"
+        content = content.replace("</head>", '<link rel="stylesheet" href="' + prefix + 'social.css"></head>')
+        content = content.replace("</footer>", (ROOT / "social.html").read_text(encoding="utf-8") + "</footer>", 1)
         document.write_text(re.sub(r'href="([^"]*)"', document_link, content), encoding="utf-8")
     print("Tobomomo ready: tobomomo-site/dist/")
 

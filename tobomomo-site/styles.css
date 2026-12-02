@@ -85,3 +85,45 @@ html.home-sections{scroll-padding-top:var(--tm-header-height,75px)}
 .home-sections #main>#products{min-height:0;padding-top:60px;padding-bottom:100px}
 #products .section-heading{margin-bottom:18px}
 @media(max-width:600px){.home-sections #main>#products{padding-top:45px;padding-bottom:90px}}
+
+/* Homepage footer navigation groups. */
+.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.footer-navigation{display:grid;grid-template-columns:auto auto;align-items:start;gap:clamp(36px,6vw,90px)}
+footer .footer-column{display:flex;flex-direction:column;flex-wrap:nowrap;gap:10px;align-items:flex-start}
+.footer-brand-title{font:500 var(--text-ui)/1.7 var(--font-body);margin:0 0 12px}
+.footer-pages{padding-top:0}
+@media(max-width:600px){.contact-grid{grid-template-columns:1fr}.footer-navigation{width:100%;grid-template-columns:1fr 1fr;gap:24px}}
+
+/* Keep the homepage footer aligned across its content groups. */
+.home-sections body>footer{display:grid;grid-template-columns:clamp(216px,25vw,360px) auto minmax(300px,1fr);align-items:start;column-gap:clamp(36px,6vw,90px);row-gap:32px}
+.home-sections body>footer>.footer-logo{justify-self:start}
+.home-sections body>footer>.footer-navigation{grid-column:2;grid-row:1}
+.home-sections body>footer>.tm-social{grid-column:3;grid-row:1;justify-self:end;padding:0;max-width:100%}
+.home-sections body>footer>p{grid-column:1/-1;grid-row:2;margin:0;padding-top:20px;border-top:1px solid rgb(246 241 231 / 20%)}
+@media(max-width:1000px){.home-sections body>footer{grid-template-columns:1fr 1fr;column-gap:32px}.home-sections body>footer>.tm-social{grid-column:1/-1;grid-row:2;justify-self:start}.home-sections body>footer>p{grid-row:3}}
+@media(max-width:600px){.home-sections body>footer{grid-template-columns:minmax(0,1fr);gap:30px}.home-sections body>footer>.footer-navigation{grid-column:1;grid-row:2}.home-sections body>footer>.tm-social{grid-column:1;grid-row:3}.home-sections body>footer>p{grid-row:4}}
+
+/* Brands flow to the right in one continuous row. */
+.brand-grid{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-behavior:auto;max-width:100%;overscroll-behavior-x:contain}
+.brand-grid::-webkit-scrollbar{display:none}
+.brand-track{display:flex;width:max-content}
+.brand-set{display:flex;gap:24px;padding-right:24px;flex:0 0 auto;align-items:stretch}
+.brand-set .brand{width:clamp(280px,35vw,480px);flex:0 0 auto}
+@media(max-width:600px){.brand-set{gap:18px;padding-right:18px}.brand-set .brand{width:82vw}.brand-set .brand>div{padding:24px}}
+@media(prefers-reduced-motion:reduce){.brand-set[aria-hidden]{display:none}}
+
+/* Compact brand cards fit alongside the section heading in one viewport. */
+.home-sections #main>#brands{padding-top:36px;padding-bottom:70px}
+#brands .section-heading{margin-bottom:18px}
+#brands .section-heading h2{margin-top:6px;margin-bottom:10px}
+#brands .section-heading .eyebrow{margin-top:0;margin-bottom:6px}
+.brand-set .brand{width:clamp(250px,27vw,360px)}
+.brand-grid .brand-set .brand>img{height:clamp(130px,21svh,190px)}
+.brand-grid .brand-set .brand-logo-card>img{padding:20px}
+.brand-set .brand>div{padding:16px 22px 22px}
+.brand-set .brand .eyebrow{margin:0 0 8px}
+.brand-set .brand-identity{margin:8px 0}
+.brand-set .brand .brand-identity .brand-mark{width:56px;height:56px;flex-basis:56px}
+.brand-set .brand>div>p:not(.eyebrow){font-size:15px;line-height:1.5;min-height:4.5em;margin:10px 0 14px}
+.brand-set .brand .button{padding:9px 15px}
+@media(max-width:600px){.home-sections #main>#brands{padding-top:24px;padding-bottom:64px}.brand-set .brand{width:min(76vw,310px)}.brand-grid .brand-set .brand>img{height:clamp(120px,19svh,160px)}.brand-set .brand>div{padding:14px 18px 18px}}

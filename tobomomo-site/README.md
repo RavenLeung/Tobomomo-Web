@@ -26,3 +26,5 @@ New brand content and navigation are maintained in brands.json and rendered by b
 ## Direct file preview
 
 After building, double-click `dist/index.html`. Keep the entire dist folder together so CSS, scripts and brand pages remain available. External images and Google Fonts still require internet. Both file preview and localhost use the same build.
+
+Footer social buttons: edit social.html to replace the example.com demo URLs with official Instagram and Facebook links; remove the Demo links label when ready. Styling is in social.css, shared by all six pages.

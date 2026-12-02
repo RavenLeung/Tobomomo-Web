@@ -27,5 +27,5 @@ def generate(root, dist):
         page=path.read_text(encoding="utf-8");prefix='' if path.parent==dist else '../../'
         page=re.sub(r'(<div class="tm-brand-links"[^>]*>).*?(</div>)',lambda m:m[1]+links(prefix)+m[2],page,flags=re.S)
         if path.parent==dist:
-            page=page.replace('<a href="brands/kinu/">KINU</a><a href="brands/okioki/">OkiOki</a></nav><p>©',links('')+'</nav><p>©')
+            page=re.sub(r'(<nav class="footer-column footer-brands"[^>]*>).*?(</nav>)',lambda m:m[1]+links('')+m[2],page,flags=re.S)
         path.write_text(page, encoding="utf-8")
